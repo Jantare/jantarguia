@@ -423,10 +423,11 @@
     </section>`;
   }
 
+  const srvCards = l => `<div class="sys">${l.map(x => `<article class="card"><span class="name">${esc(x.nome)}</span><p class="tip">${esc(x.texto)}</p>${x.link ? `<a class="srv-mais" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="${esc(x.nome)} na wiki oficial">Ver na wiki oficial →</a>` : ""}</article>`).join("")}</div>`;
   function serverView(s) {
     return `<div class="page-h"><h1>${esc(s.nome)}</h1>
       <p class="intro">${esc(s.resumo)}</p></div>
-      <div class="notice"><span><b>${esc(s.status)}</b></span><span>Site oficial: <a href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.site.replace(/^https?:\/\//, ""))}</a></span>${s.discord ? `<span>Discord: <a href="${esc(s.discord)}" target="_blank" rel="noopener">${esc(s.discord.replace(/^https?:\/\//, ""))}</a></span>` : ""}</div>
+      <div class="notice"><span><b>${esc(s.status)}</b></span><span>Site oficial: <a href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.site.replace(/^https?:\/\//, ""))}</a></span>${s.discord ? `<span>Discord: <a href="${esc(s.discord)}" target="_blank" rel="noopener">${esc(s.discord.replace(/^https?:\/\//, ""))}</a></span>` : ""}${s.wiki ? `<span>Wiki oficial: <a href="${esc(s.wiki)}" target="_blank" rel="noopener">${esc(s.wiki.replace(/^https?:\/\//, ""))}</a>${(s.wiki_links || []).map(([n, u]) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</span>` : ""}</div>
       ${s.nome === SITE.servidor_parceiro ? promoBox(false) : ""}
       ${s.info ? `<div class="srv-info">${s.info.map(([k, v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
       ${s.xp_estagios ? `<h2>Rates</h2><div class="srv-rates">
@@ -436,7 +437,13 @@
         ${s.outras_rates ? `<div class="card"><span class="name">Outras</span><table class="st-t"><tbody>${s.outras_rates.map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</tbody></table>${s.party ? `<span class="how-t t2">Bônus de XP em party</span><table class="st-t"><tbody>${s.party.map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</tbody></table>` : ""}</div>` : ""}
       </div><p class="muted">Quer saber quanto tempo falta para o seu próximo level com essas rates? Use a <a href="calculadora/">Calculadora de level</a> e escolha o ${esc(s.nome)}.</p>` : ""}
       <h2>Sistemas próprios</h2>
-      <div class="sys">${s.sistemas.map(x => `<article class="card"><span class="name">${esc(x.nome)}</span><p class="tip">${esc(x.texto)}</p></article>`).join("")}${(s.extras || []).map(x => `<article class="card"><span class="name">${esc(x.nome)}</span><p class="tip">${esc(x.texto)}</p></article>`).join("")}</div>
+      ${srvCards(s.sistemas)}
+      ${s.recompensas ? `<h2>Loja e recompensas</h2>${srvCards(s.recompensas)}` : ""}
+      ${s.outfit_bonus ? `<h2>Bônus de outfits e montarias</h2><div class="srv-rates">
+        <div class="card"><span class="name">Outfit Bonus (máximo)</span><p class="tip">${esc(s.outfit_bonus.meta)}</p><table class="st-t"><tbody>${s.outfit_bonus.bonus.map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</tbody></table></div>
+        <div class="card"><span class="name">Mount Bonus</span><p class="tip">${esc(s.mount_bonus.meta)}</p>${s.mount_bonus.tiers.map(([t, b, l]) => `<details class="srv-tier"><summary><b>Tier ${esc(t)}</b> <span>${esc(b)}</span></summary><p>${l.map(esc).join(", ")}</p></details>`).join("")}</div>
+      </div><p class="muted">Veja como conseguir cada um em <a href="outfits/">Outfits e montarias</a>. Fonte: <a href="${esc(s.outfit_bonus.link)}" target="_blank" rel="noopener">wiki do ${esc(s.nome)}</a>.</p>` : ""}
+      ${s.extras ? `<h2>Regras do mundo</h2>${srvCards(s.extras)}` : ""}
       ${s.novidades ? `<h2>Últimas atualizações</h2>${s.novidades.map(n => `<article class="card srv-news"><span class="meta">${esc(n.data)}</span><span class="name">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a>` : esc(n.titulo)}</span><ul>${n.itens.map(i => `<li>${esc(i)}</li>`).join("")}</ul></article>`).join("")}` : ""}
       ${s.regras ? `<h2>Regras principais</h2><div class="card"><ul class="srv-rules">${s.regras.map(r => `<li>${esc(r)}</li>`).join("")}</ul>${s.regras_fonte ? `<p class="muted">Resumo. Leia as <a href="${esc(s.regras_fonte)}" target="_blank" rel="noopener">regras completas no site do ${esc(s.nome)}</a>.</p>` : ""}</div>` : ""}`;
   }
@@ -468,7 +475,7 @@
         <span class="path-kicker">Servidor</span>
         <span class="path-title">${esc(s.nome)}</span>
         <span class="path-txt">${esc(s.resumo)}</span>
-        <span class="path-tags"><span class="pill srv">${esc(s.status)}</span>${s.sistemas.map(x => `<span class="pill">${esc(x.nome)}</span>`).join("")}</span>
+        <span class="path-tags"><span class="pill srv">${esc(s.status)}</span>${s.sistemas.slice(0, 4).map(x => `<span class="pill">${esc(x.nome)}</span>`).join("")}</span>
         <span class="path-go">Ver os sistemas do ${esc(s.nome)} →</span>
       </a>`).join("");
     return `<section class="home-hero">

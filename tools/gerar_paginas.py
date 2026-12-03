@@ -229,7 +229,9 @@ def pag_servidor(s):
             + ("<h2>Estágios de skill</h2>" + ul([f'Skill {a}{"+" if b is None else "–" + str(b)}: {r}x' for a, b, r in s["skill_estagios"]]) if s.get("skill_estagios") else "")
             + ("<h2>Estágios de magic level</h2>" + ul([f'Magic level {a}{"+" if b is None else "–" + str(b)}: {r}x' for a, b, r in s["ml_estagios"]]) if s.get("ml_estagios") else "")
             + ("<h2>Outras rates e bônus de party</h2>" + ul([f"{e(k)}: {e(v)}" for k, v in s.get("outras_rates", []) + s.get("party", [])]) if s.get("outras_rates") else "")
-            + "".join(f'<h2>{e(x["nome"])}</h2><p>{e(x["texto"])}</p>' for x in s["sistemas"] + s.get("extras", []))
+            + "".join(f'<h2>{e(x["nome"])}</h2><p>{e(x["texto"])}</p>' for x in s["sistemas"] + s.get("recompensas", []) + s.get("extras", []))
+            + ("<h2>Outfit Bonus</h2><p>" + e(s["outfit_bonus"]["meta"]) + "</p>" + ul([f"{e(k)}: {e(v)}" for k, v in s["outfit_bonus"]["bonus"]])
+               + "<h2>Mount Bonus por tier</h2>" + ul([f"Tier {e(t)} ({e(b)}): {e(', '.join(l))}" for t, b, l in s["mount_bonus"]["tiers"]]) if s.get("outfit_bonus") else "")
             + "".join(f'<h2>{e(n["titulo"])} ({e(n["data"])})</h2>' + ul([e(i) for i in n["itens"]]) for n in s.get("novidades", []))
             + ("<h2>Regras principais</h2>" + ul([e(r) for r in s["regras"]]) if s.get("regras") else ""))
 

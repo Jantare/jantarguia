@@ -470,3 +470,8 @@ b.imune,.fraq-el.imune b{color:#d0564c}
 .loot-faq{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel)}
 .loot-faq summary{cursor:pointer;font-weight:600;min-height:24px}
 .loot-faq p{margin:8px 0 0;line-height:1.5;color:var(--ink)}
+.srv-mais{display:inline-flex;align-items:center;min-height:32px;margin-top:auto;color:var(--srv);font-size:.88rem;font-weight:600}
+.srv-tier{border-top:1px dashed var(--line);padding:6px 0}
+.srv-tier summary{cursor:pointer;min-height:28px}
+.srv-tier summary b{color:var(--gold)}
+.srv-tier p{margin:6px 0 2px;font-size:.88rem;color:var(--muted);line-height:1.5}

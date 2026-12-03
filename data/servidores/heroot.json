@@ -6,20 +6,38 @@
  "resumo": "Servidor com mapa do Tibia oficial e experiência por estágios: sobe rápido no começo e vai desacelerando com o level.",
  "sistemas": [
   {
-   "nome": "Hunt Finder",
-   "texto": "Mostra onde caçar de acordo com o seu level. Use junto com esta página: o Hunt Finder diz onde caçar, o Jantar Guia mostra o que vestir e de onde vem cada item."
+   "nome": "Boss Manager",
+   "texto": "Repete bosses de alavanca que você já matou, sem andar até a sala. São 61 bosses, como King Zelos, Magma Bubble e Ratmiral. Abra em zona de proteção, escolha o boss e a PT tem 20 segundos para aceitar. Todos precisam ter o boss liberado, o level mínimo e estar sem cooldown. Também dá para abrir uma sala de espera e montar PT.",
+   "link": "https://hero-ot.com/wiki/boss-manager"
+  },
+  {
+   "nome": "Huntfinder",
+   "texto": "Sugere hunts por level, vocação, tamanho do time e objetivo (XP ou profit), com criaturas, imbuements e supplies. O botão Go mostra a rota até lá no minimapa. É grátis. Ele diz onde caçar; aqui no Jantar Guia você vê o set e de onde vem cada item.",
+   "link": "https://hero-ot.com/wiki/huntfinder"
   },
   {
    "nome": "Hero Tools (RTC)",
    "texto": "Ferramenta do próprio client que usa poção, cura, magias e runas sozinha. Configura vida e mana em porcentagem, lança a magia assim que o cooldown acaba, usa runa só com um mínimo de monstros na área e treina magic level gastando mana. O Remote Training também conjura runas e munição."
   },
   {
-   "nome": "Outfits com bônus",
-   "texto": "Algumas outfits dão buff. Lista de outfits, bônus e como conseguir em breve, conferido no beta."
+   "nome": "Treino Remoto",
+   "texto": "Treina skill ou magic level em qualquer zona de proteção, sem dummy. O ganho é o mesmo da sala de trainers e não gasta stamina. Precisa da arma certa equipada (Fist é sem arma). Para sozinho se você deslogar ou acabar a munição ou a poção.",
+   "link": "https://hero-ot.com/wiki/treino-remoto"
   },
   {
-   "nome": "Sistema de treino",
-   "texto": "Sistema próprio de treino de skills. Detalhes em breve, conferido no beta."
+   "nome": "Boosted Exercise",
+   "texto": "Exercise weapon que bate duas vezes mais rápido: o mesmo ganho por carga em metade do tempo. Vem com 14.400 cargas. Sai da Boosted Exercise Box, por 250 Online Points ou como prêmio lendário da roleta.",
+   "link": "https://hero-ot.com/wiki/boosted-exercise"
+  },
+  {
+   "nome": "Remote Selling",
+   "texto": "Vende o loot da mochila direto para o banco, pelo mesmo preço do NPC. Abre em zona de proteção e tem 1 minuto de espera entre vendas. Use a Blacklist para proteger o que não quer vender. Item com imbuement ou tier não é vendido.",
+   "link": "https://hero-ot.com/wiki/remote-selling"
+  },
+  {
+   "nome": "Hub de Features",
+   "texto": "O botão Features no painel lateral reúne quase todos esses sistemas. Número em dourado no card quer dizer que tem prêmio para resgatar.",
+   "link": "https://hero-ot.com/wiki/hub-de-features"
   }
  ],
  "itens": {},
@@ -111,19 +129,27 @@
  "info": [
   [
    "Tipo de mundo",
-   "PVE"
+   "PVP"
+  ],
+  [
+   "Proteção de iniciante",
+   "Até o level 150: não ataca nem é atacado"
   ],
   [
    "Server save",
    "06:00 (horário de Brasília)"
   ],
   [
-   "Protection level",
-   "7"
+   "Premium",
+   "Grátis para todos"
   ],
   [
    "Blessing grátis",
    "Adventurer's Blessing até o level 21"
+  ],
+  [
+   "Share de XP na party",
+   "Alcance 1,5x: menor level = maior ÷ 1,5"
   ]
  ],
  "skill_estagios": [
@@ -227,12 +253,17 @@
  ],
  "extras": [
   {
+   "nome": "PVP e skulls",
+   "texto": "A partir do level 150 você pode atacar e ser atacado. Red skull com 3 mortes injustificadas no dia, 5 na semana ou 10 no mês. Depois de atacar alguém, são 60 segundos sem entrar em zona de proteção. Matar jogador não dá XP.",
+   "link": "https://hero-ot.com/wiki/informacoes-do-servidor"
+  },
+  {
    "nome": "Stamina",
    "texto": "Regenera em zona de proteção: 1 minuto a cada 5 minutos offline na verde e a cada 1 minuto na laranja. Tem trainer de stamina: depois de 5 minutos parado lá, ganha 1 minuto por minuto."
   },
   {
    "nome": "Casas",
-   "texto": "Level 100 para comprar. 1.000 gp por SQM, aluguel mensal. Quem fica 30 dias sem entrar perde a casa."
+   "texto": "Level 100 para comprar, até 3 casas por jogador, em leilão pela Cyclopedia. 1.000 gp por SQM, aluguel mensal pelo banco. Quem fica 30 dias sem entrar perde a casa."
   },
   {
    "nome": "Tasks",
@@ -247,6 +278,15 @@
  ],
  "regras_fonte": "https://hero-ot.com/regras",
  "novidades": [
+  {
+   "data": "Fim de novembro de 2026",
+   "titulo": "Wiki oficial do HeroOT no ar",
+   "link": "https://hero-ot.com/wiki",
+   "itens": [
+    "Guias dos sistemas do servidor: Boss Manager, Battle Pass, Treino Remoto, bônus de outfit e montaria e mais.",
+    "55 quests com as missões, 1.734 criaturas com loot e fraquezas e 3.082 itens com quem dropa, vende e compra."
+   ]
+  },
   {
    "data": "12/11/2026",
    "titulo": "Desempenho do client, Mount Box e Market novo",
@@ -275,5 +315,224 @@
   }
  ],
  "titulo_seo": "HeroOT (Hero OT): guia, rates e cupom de 10% de bônus | Jantar Guia",
- "desc_seo": "Guia do HeroOT (Hero OT): estágios de XP, rates, Hero Tools e novidades do servidor, mais o cupom JANTAR10 que dá 10% de bônus em cash ao criar a conta pelo link do Jantar."
+ "desc_seo": "Guia do HeroOT (Hero OT): estágios de XP, rates, Hero Tools e novidades do servidor, mais o cupom JANTAR10 que dá 10% de bônus em cash ao criar a conta pelo link do Jantar.",
+ "wiki": "https://hero-ot.com/wiki",
+ "recompensas": [
+  {
+   "nome": "Online Points",
+   "texto": "1 ponto por hora online, ou 2 com VIP. Parado por 15 minutos, o contador pausa. Troque por poção, runa, Wealth Duplex (100), Stamina Extension (100) e Boosted Exercise Box (250).",
+   "link": "https://hero-ot.com/wiki/online-points"
+  },
+  {
+   "nome": "Battle Pass",
+   "texto": "Temporada de 8 semanas com 80 etapas. Faça as missões diárias, que trocam às 06:00, e as 40 missões gerais. A trilha Free é de todos. A PLUS custa 1.500 Hero Coins.",
+   "link": "https://hero-ot.com/wiki/battle-pass"
+  },
+  {
+   "nome": "Live Store",
+   "texto": "Assista à live de um streamer parceiro e ganhe 10 Live Coins a cada 5 minutos. Precisa vincular a Twitch no site e ter um personagem online. A trilha por tempo assistido dá VIP, Gold Tokens e até Hero Bag.",
+   "link": "https://hero-ot.com/wiki/live-store"
+  },
+  {
+   "nome": "Convide amigos",
+   "texto": "Amigo no level 50: você ganha um XP Boost Scroll e ele uma Boosted Exercise Box. No level 200, os dois ganham 15 dias de VIP. Com 3 amigos no 200 vem uma Outfit Box, e com 5, uma Mount Box.",
+   "link": "https://hero-ot.com/wiki/convide-amigos"
+  },
+  {
+   "nome": "Hero Coins e cupom",
+   "texto": "R$ 1 vale 10 Hero Coins, com mínimo de R$ 10. Com cupom de streamer parceiro, como o JANTAR10, você ganha mais 10%.",
+   "link": "https://hero-ot.com/wiki/loja-hero-coins"
+  },
+  {
+   "nome": "VIP",
+   "texto": "Vale para a conta toda. Não é preciso VIP para jogar: tudo que é premium no Tibia já é liberado de graça.",
+   "link": "https://hero-ot.com/wiki/vip"
+  },
+  {
+   "nome": "Roleta OTH",
+   "texto": "Cada giro custa 100 Hero Coins ou 1 Roulette Coin, que também sai no Battle Pass. A chance de prêmio lendário é de 0,9% e a de prêmio comum é de 48,3%.",
+   "link": "https://hero-ot.com/wiki/roleta"
+  }
+ ],
+ "outfit_bonus": {
+  "link": "https://hero-ot.com/wiki/outfit-mount-bonus",
+  "meta": "Complete o outfit com os dois addons e clique em Claim. A cada 10 outfits resgatados o bônus sobe, até o máximo com 150. Vale o tempo todo, sem precisar usar o outfit.",
+  "bonus": [
+   [
+    "Dano (todos os elementos)",
+    "+7%"
+   ],
+   [
+    "Resistência (todos os elementos)",
+    "+5%"
+   ],
+   [
+    "Dano crítico",
+    "+10%"
+   ],
+   [
+    "Skills",
+    "+10"
+   ],
+   [
+    "Experiência",
+    "+10%"
+   ],
+   [
+    "Velocidade",
+    "+150"
+   ],
+   [
+    "Capacidade",
+    "+1.000 oz"
+   ],
+   [
+    "Desconto em supplies",
+    "10%"
+   ]
+  ]
+ },
+ "mount_bonus": {
+  "meta": "Cada montaria resgatada dá um bônus fixo pelo tier, e todos se somam. Também precisa clicar em Claim.",
+  "tiers": [
+   [
+    "S",
+    "+0,7% chance de crítico",
+    [
+     "Antelope",
+     "Azudocus",
+     "Carpacosaurus",
+     "Platesaurian",
+     "Bright Percht Sleigh Final",
+     "Cold Percht Sleigh Final",
+     "Dark Percht Sleigh Final"
+    ]
+   ],
+   [
+    "A",
+    "+0,5% resistência elemental",
+    [
+     "Bright Percht Sleigh Variant",
+     "Cold Percht Sleigh Variant",
+     "Dark Percht Sleigh Variant",
+     "Phantasmal Jade",
+     "Noxious Ripptor",
+     "Singeing Steed",
+     "Spirit of Purity"
+    ]
+   ],
+   [
+    "B",
+    "+0,2% mana leech",
+    [
+     "Blazebringer",
+     "Blue Rolling Barrel",
+     "Red Rolling Barrel",
+     "Green Rolling Barrel",
+     "Bright Percht Sleigh",
+     "Cold Percht Sleigh",
+     "Dark Percht Sleigh",
+     "Draptor",
+     "Gloom Maw",
+     "White Gloom Maw",
+     "Glooth Glider",
+     "Gryphon",
+     "Krakoloss",
+     "Midnight Panther",
+     "Mutated Abomination",
+     "Mystic Jaguar",
+     "Phant",
+     "Scorpion King",
+     "Shellodon",
+     "Stampor",
+     "The Hellgrip",
+     "Titanica",
+     "Undead Cavebear",
+     "White Lion"
+    ]
+   ],
+   [
+    "C",
+    "+0,2% life leech",
+    [
+     "Ancient Demonosaur",
+     "Fleeting Knowledge",
+     "Foxmouse",
+     "Giant Beaver",
+     "Gloothomotive",
+     "Haze",
+     "Hellish Demonosaur",
+     "Hibernal Moth",
+     "Ironblight",
+     "Jaracal",
+     "Lacewing Moth",
+     "Magma Crawler",
+     "Neon Sparkid",
+     "Noble Lion",
+     "Pegasus",
+     "Primal Demonosaur",
+     "Radiant Nimbus",
+     "Rift Runner",
+     "Shaco's Box",
+     "Shock Head",
+     "Sparkion",
+     "Stone Rhino",
+     "Ursagrodon",
+     "Vortexion",
+     "Walker"
+    ]
+   ],
+   [
+    "D",
+    "+0,2% capacidade",
+    [
+     "Black Sheep",
+     "Crystal Wolf",
+     "Donkey",
+     "Dragonling",
+     "Dromedary",
+     "Gnarlhound",
+     "Kingly Deer",
+     "Lady Bug",
+     "Manta Ray",
+     "Mole",
+     "Racing Bird",
+     "Rapid Boar",
+     "Tamed Panda",
+     "Tiger Slug",
+     "Tin Lizzard",
+     "Uniwheel",
+     "War Bear",
+     "War Horse",
+     "Water Buffalo",
+     "Widow Queen"
+    ]
+   ],
+   [
+    "E",
+    "+0,1% resistência física",
+    [
+     "A maioria das outras montarias comuns e sazonais"
+    ]
+   ]
+  ]
+ },
+ "wiki_links": [
+  [
+   "Primeiros passos",
+   "https://hero-ot.com/wiki/primeiros-passos"
+  ],
+  [
+   "Quests",
+   "https://hero-ot.com/wiki/quests"
+  ],
+  [
+   "Criaturas",
+   "https://hero-ot.com/wiki/criaturas"
+  ],
+  [
+   "Itens",
+   "https://hero-ot.com/wiki/itens"
+  ]
+ ]
 }

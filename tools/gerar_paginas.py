@@ -224,6 +224,7 @@ def pag_lootsplit():
 
 def pag_servidor(s):
     return (f'<h1>{e(s["nome"])}</h1><p>{e(s["resumo"])}</p>'
+            + ("<h2>Comece por aqui</h2>" + ul([f'{e(x["nome"])}: {e(x["texto"])}' for x in s["comece"]]) + f'<h2>O que aproveitar no {e(s["nome"])}</h2>' + ul([f'{e(x["nome"])}: {e(x["texto"])}' for x in s["vantagens"]]) if s.get("comece") else "")
             + ("<h2>Informações</h2>" + ul([f"{e(k)}: {e(v)}" for k, v in s.get("info", [])]) if s.get("info") else "")
             + ("<h2>Estágios de experiência</h2>" + ul([f'Level {a}{"+" if b is None else "–" + str(b)}: {str(r).replace(".", ",")}x' for a, b, r in s["xp_estagios"]]) if s.get("xp_estagios") else "")
             + ("<h2>Estágios de skill</h2>" + ul([f'Skill {a}{"+" if b is None else "–" + str(b)}: {r}x' for a, b, r in s["skill_estagios"]]) if s.get("skill_estagios") else "")
@@ -282,7 +283,12 @@ def sub(pat, rep, txt):
 
 with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
     TEMPLATE = f.read()
-NAV = "".join(f'<a class="tab" href="{i + "/" if i else "./"}"><span>{e(n)}</span></a>' for i, n in NOMES)
+_tab = lambda i, n, c="": f'<a class="tab{c}" href="{i + "/" if i else "./"}"><span>{e(n)}</span></a>'
+_vids = [v["id"] for v in VOCS]
+NAV = (_tab("", "Início") + "".join(_tab(s["id"], s["nome"], " srv") for s in SERVERS)
+       + '<button class="tab tab-voc" type="button" id="vocbtn" aria-expanded="false" aria-controls="vocmenu"><span>Classes</span><span class="tab-seta" aria-hidden="true">▾</span></button>'
+       + '<span class="tab-sep" aria-hidden="true"></span>' + "".join(_tab(i, n) for i, n in NOMES if i and i not in _vids))
+VOCMENU = "".join(_tab(v["id"], v["nome"]) for v in VOCS)
 
 
 def _cupom():
@@ -329,6 +335,7 @@ def montar(pid, titulo, desc, corpo):
     t = sub(r'<link rel="stylesheet" href="assets/style\.css\?v=[^"]*">|<style id="css">.*?</style>', CSS_INLINE, t)
     t = sub(r'<nav class="tabs" id="tabs" aria-label="Seções">.*?</nav>',
             f'<nav class="tabs" id="tabs" aria-label="Seções">{NAV}</nav>', t)
+    t = sub(r'<div class="vocmenu" id="vocmenu" hidden>.*?</div>', f'<div class="vocmenu" id="vocmenu" hidden>{VOCMENU}</div>', t)
     t = sub(r'<main><div class="wrap" id="view">.*?</div></main>',
             f'<main><div class="wrap" id="view"><p class="loading">Carregando o guia…</p><div class="prerender">{corpo}</div></div></main>', t)
     return t

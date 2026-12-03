@@ -11,7 +11,7 @@
   const ytq = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
   const slot = (src, big, alt) => `<span class="slot${big ? " big" : ""}">${img(src, "", alt)}</span>`;
 
-  const st = { monF: "todos", monQ: "", questQ: "",imbuVoc: "knight", view: "inicio", qfilter: "todas", loot: "", lootExtra: {}, lootOff: new Set(), look: "montarias", lookCat: "todas", lookQ: "", weapon: "Machado", level: null, srv: "" };
+  const st = { monF: "todos", monQ: "", questQ: "",imbuVoc: "knight", view: "inicio", qfilter: "todas", loot: "", lootExtra: {}, lootOff: new Set(), look: "montarias", lookCat: "todas", lookTier: "", lookQ: "", weapon: "Machado", level: null, srv: "" };
   let SITE, BASE, QUESTS, LOOK, ROTAS, IMBU, CHARMS, FRAQ, LSPLIT, SERVERS = {};
 
   const store = {
@@ -48,6 +48,10 @@
     return v;
   }
 
+  function vocMenu(on) {
+    $("#vocmenu").hidden = !on;
+    const b = $("#vocbtn"); if (b) b.setAttribute("aria-expanded", String(on));
+  }
   const NAV_ICON = { charms: "img/ico-charm.svg", calculadora: "img/ico-calc.svg", lootsplit: "img/ico-lootsplit.svg", quests: "img/itens/spellbook-of-enlightenment.webp", imbuements: "img/itens/ring-of-red-plasma.webp", outfits: "img/ico-draptor.webp", monstros: "img/ico-dragon.webp" };
   function nav() {
     const tab = v => {
@@ -55,9 +59,12 @@
         : (VOC_INFO[v.id] || NAV_ICON[v.id]) ? `<img class="tab-ico" src="${esc((VOC_INFO[v.id] || {}).icon || NAV_ICON[v.id])}" alt="">` : "";
       return `<a class="tab${v.srv ? " srv" : ""}" href="${pageUrl(v.id)}" ${v.id === st.view ? 'aria-current="page"' : ""}>${ic}<span>${esc(v.nome)}</span></a>`;
     };
-    const vs = views(), vocIds = BASE.vocacoes.map(x => x.id);
-    const g1 = vs.filter(v => v.id === "inicio"), g2 = vs.filter(v => vocIds.includes(v.id)), g3 = vs.filter(v => v.id !== "inicio" && !vocIds.includes(v.id));
-    $("#tabs").innerHTML = `${g1.map(tab).join("")}<span class="tab-sep" aria-hidden="true"></span><span class="tab-group" aria-label="Vocações">${g2.map(tab).join("")}</span><span class="tab-sep" aria-hidden="true"></span>${g3.map(tab).join("")}`;
+    const vs = views(), vocIds = BASE.vocacoes.map(x => x.id), voc = BASE.vocacoes.find(x => x.id === st.view);
+    const srvs = Object.values(SERVERS).map(s => ({ id: s.id, nome: s.nome, srv: true })), resto = vs.filter(v => v.id !== "inicio" && !v.srv && !vocIds.includes(v.id));
+    const aberto = !$("#vocmenu").hidden;
+    const btn = `<button class="tab tab-voc" type="button" id="vocbtn" aria-expanded="${aberto}" aria-controls="vocmenu"${voc ? ' aria-current="page"' : ""}>${voc ? `<img class="tab-ico" src="${esc(VOC_INFO[voc.id].icon)}" alt="">` : ""}<span>${voc ? esc(voc.nome) : "Classes"}</span><span class="tab-seta" aria-hidden="true">▾</span></button>`;
+    $("#tabs").innerHTML = tab(vs[0]) + srvs.map(tab).join("") + btn + `<span class="tab-sep" aria-hidden="true"></span>` + resto.map(tab).join("");
+    $("#vocmenu").innerHTML = BASE.vocacoes.map(tab).join("");
     const act = $("#tabs [aria-current]"), tb = $("#tabs");
     if (act) tb.scrollLeft = act.offsetLeft - (tb.clientWidth - act.offsetWidth) / 2;
     tb.classList.toggle("over", tb.scrollWidth > tb.clientWidth + 2);
@@ -382,13 +389,20 @@
     const e = $(".mon-empty"); if (e) e.hidden = n > 0;
   }
 
+  function mountTier(nome) {
+    const s = Object.values(SERVERS).find(x => x.mount_bonus); if (!s) return null;
+    const n = ((s.mount_bonus.apelidos || {})[nome] || nome).toLowerCase();
+    const t = s.mount_bonus.tiers.find(t => t[2].some(m => m.toLowerCase() === n));
+    return t ? { t: t[0], b: t[1], srv: s.nome } : null;
+  }
   function lookView() {
     const isM = st.look === "montarias";
     const list = isM ? LOOK.montarias : LOOK.outfits;
     const cats = isM ? ["todas", ...new Set(list.map(x => x.cat))] : ["todas", "Quest", "Especial", "Premium", "Básica", "Loja"];
     const key = isM ? "cat" : "grupo";
     const q = st.lookQ.trim().toLowerCase();
-    let items = list.filter(x => (st.lookCat === "todas" ? (isM || x.grupo !== "Loja") : x[key] === st.lookCat) && (!q || x.nome.toLowerCase().includes(q) || x.como.toLowerCase().includes(q)));
+    let items = list.filter(x => (st.lookCat === "todas" ? (isM || x.grupo !== "Loja") : x[key] === st.lookCat) && (!q || x.nome.toLowerCase().includes(q) || x.como.toLowerCase().includes(q)) && (!isM || !st.lookTier || (mountTier(x.nome) || {}).t === st.lookTier));
+    const tiers = isM ? ["S", "A", "B", "C", "D"].map(t => [t, list.filter(x => (mountTier(x.nome) || {}).t === t).length]).filter(x => x[1]) : [];
     const labels = { todas: isM ? "Todas" : "Todas (sem loja)", Quest: "De quest", Especial: "Especiais", Premium: "Premium", "Básica": "Básicas", Loja: "Loja (Tibia Coins)" };
     const count = c => c === "todas" ? (isM ? list.length : list.filter(x => x.grupo !== "Loja").length) : list.filter(x => x[key] === c).length;
     return `<div class="page-h"><h1>Outfits e montarias</h1>
@@ -398,12 +412,15 @@
         <div class="chips">${cats.map(c => `<button class="chip" type="button" data-lcat="${esc(c)}" aria-pressed="${st.lookCat === c}">${esc(labels[c] || c)} (${count(c)})</button>`).join("")}</div>
         <label class="field look-search" for="lookq">Buscar <input id="lookq" type="search" placeholder="${isM ? "ex: Draptor" : "ex: Norseman"}" value="${esc(st.lookQ)}"></label>
       </div>
+      <div class="look-hero">${isM ? `<span><b>Joga no HeroOT?</b> Cada montaria dá um bônus permanente pelo tier, e todos se somam. Filtre pelo tier:</span>
+        <div class="chips"><button class="chip" type="button" data-ltier="" aria-pressed="${!st.lookTier}">Todos os tiers</button>${tiers.map(([t, n]) => `<button class="chip" type="button" data-ltier="${t}" aria-pressed="${st.lookTier === t}">Tier ${t} (${n})</button>`).join("")}</div>` : `<span><b>Joga no HeroOT?</b> Cada 10 outfits completos, com os dois addons, aumentam seu dano, XP e skills. Comece pelos de quest.</span>`}<a href="heroot/">Ver os bônus do HeroOT →</a></div>
       ${items.length ? `<div class="grid look-grid">${items.map(x => `<article class="card look">
         <div class="head"><span class="slot big look-slot">${img(x.img, "", x.nome)}</span><div class="head-txt">
           <span class="meta">${esc(isM ? x.cat : (x.grupo === "Loja" ? "Loja" : "Outfit " + x.grupo.toLowerCase()))}${!isM && x.premium ? " · Premium" : ""}</span>
           <span class="name">${esc(x.nome)}</span>
         </div></div>
         <p class="q-txt">${esc(x.como)}</p>
+        ${isM && mountTier(x.nome) ? (m => `<span class="mtier mtier-${m.t}"><b>Tier ${m.t}</b> no ${esc(m.srv)} · ${esc(m.b)}</span>`)(mountTier(x.nome)) : ""}
         ${!isM && x.achievement && x.achievement !== "None" ? `<div class="line"><b>Achievement:</b> ${esc(x.achievement)}</div>` : ""}
       </article>`).join("")}</div>` : `<p class="intro">Nada encontrado com esse filtro.</p>`}
       <p class="foot-note">Fonte: ${esc(LOOK.fonte)}.</p>`;
@@ -423,13 +440,16 @@
     </section>`;
   }
 
-  const srvCards = l => `<div class="sys">${l.map(x => `<article class="card"><span class="name">${esc(x.nome)}</span><p class="tip">${esc(x.texto)}</p>${x.link ? `<a class="srv-mais" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="${esc(x.nome)} na wiki oficial">Ver na wiki oficial →</a>` : ""}</article>`).join("")}</div>`;
+  const srvIr = x => x.ir ? `<span class="srv-ir">${x.ir.map(([n, u]) => `<a class="srv-mais" href="${esc(u)}">${esc(n)} →</a>`).join("")}</span>` : "";
+  const srvCards = l => `<div class="sys">${l.map(x => `<article class="card"><span class="name">${esc(x.nome)}</span><p class="tip">${esc(x.texto)}</p>${x.link ? `<a class="srv-mais" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="${esc(x.nome)} na wiki oficial">Ver na wiki oficial →</a>` : ""}${srvIr(x)}</article>`).join("")}</div>`;
   function serverView(s) {
     return `<div class="page-h"><h1>${esc(s.nome)}</h1>
       <p class="intro">${esc(s.resumo)}</p></div>
       <div class="notice"><span><b>${esc(s.status)}</b></span><span>Site oficial: <a href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.site.replace(/^https?:\/\//, ""))}</a></span>${s.discord ? `<span>Discord: <a href="${esc(s.discord)}" target="_blank" rel="noopener">${esc(s.discord.replace(/^https?:\/\//, ""))}</a></span>` : ""}${s.wiki ? `<span>Wiki oficial: <a href="${esc(s.wiki)}" target="_blank" rel="noopener">${esc(s.wiki.replace(/^https?:\/\//, ""))}</a>${(s.wiki_links || []).map(([n, u]) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</span>` : ""}</div>
       ${s.nome === SITE.servidor_parceiro ? promoBox(false) : ""}
       ${s.info ? `<div class="srv-info">${s.info.map(([k, v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+      ${s.comece ? `<h2>Comece por aqui</h2><ol class="srv-passos">${s.comece.map(x => `<li><b>${esc(x.nome)}</b><span>${esc(x.texto)}</span>${srvIr(x)}</li>`).join("")}</ol>` : ""}
+      ${s.vantagens ? `<h2>O que aproveitar no ${esc(s.nome)}</h2>${srvCards(s.vantagens)}` : ""}
       ${s.xp_estagios ? `<h2>Rates</h2><div class="srv-rates">
         ${stageTable("Experiência", "Level", s.xp_estagios)}
         ${s.skill_estagios ? stageTable("Skills", "Skill", s.skill_estagios) : ""}
@@ -899,7 +919,10 @@ Exemplo Druid
     fromUrl(); render(); window.scrollTo(0, 0);
   }
 
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#vocmenu").hidden) { vocMenu(false); $("#vocbtn").focus(); } });
   document.addEventListener("click", e => {
+    if (e.target.closest("#vocbtn")) { vocMenu($("#vocmenu").hidden); return; }
+    if (!$("#vocmenu").hidden) vocMenu(false);
     const ci = e.target.closest("[data-calc-ir]");
     if (ci && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); const [v, k, ...n] = ci.dataset.calcIr.split("|"); irHunt(v, +k.split("-")[0], n.join("|")); return; }
     const lnk = e.target.closest("a[href]");
@@ -911,6 +934,8 @@ Exemplo Druid
     if (w) { st.weapon = w.dataset.w; render(); }
     const lk = e.target.closest("[data-look]");
     if (lk) { st.look = lk.dataset.look; st.lookCat = "todas"; render(); }
+    const lt = e.target.closest("[data-ltier]");
+    if (lt) { st.lookTier = lt.dataset.ltier; render(); return; }
     const lc = e.target.closest("[data-lcat]");
     if (lc) { st.lookCat = lc.dataset.lcat; render(); }
     const lh = e.target.closest("[data-loot-hist]");

@@ -38,6 +38,11 @@
    "nome": "Hub de Features",
    "texto": "O botão Features no painel lateral reúne quase todos esses sistemas. Número em dourado no card quer dizer que tem prêmio para resgatar.",
    "link": "https://hero-ot.com/wiki/hub-de-features"
+  },
+  {
+   "nome": "World Chest (baús do mundo)",
+   "texto": "Baús que aparecem nas hunts, com aviso no chat e pista de quente ou frio. Small a cada 40 min (qualquer level), Medium a cada 2 h, Epic a cada 4 h e Large todo dia às 20:00 (os três últimos só level 150+). Em volta do baú há uma arena PVP sem skull e sem perda ao morrer. Prêmios: poções, runas, tokens, Exalted core, XP Boost, Mount/Outfit Box e Online Points.",
+   "link": "https://hero-ot.com/wiki/world-chest"
   }
  ],
  "itens": {},
@@ -279,6 +284,16 @@
  "regras_fonte": "https://hero-ot.com/regras",
  "novidades": [
   {
+   "data": "08/12/2026",
+   "titulo": "Wiki: World Chest e Bingo Hero",
+   "link": "https://hero-ot.com/wiki/alteracoes",
+   "itens": [
+    "World Chest: baús com arena PVP nas hunts; o Large aparece todo dia às 20:00 e dá Online Points garantidos.",
+    "Bingo Hero: evento ao vivo com cartelas de 2,5kk de gold ou 500 Hero Coins.",
+    "Outfit Bonus: o máximo agora é com 130 outfits, e as resistências de outfit e montaria somadas param em 15%."
+   ]
+  },
+  {
    "data": "Fim de novembro de 2026",
    "titulo": "Wiki oficial do HeroOT no ar",
    "link": "https://hero-ot.com/wiki",
@@ -352,11 +367,16 @@
    "nome": "Roleta OTH",
    "texto": "Cada giro custa 100 Hero Coins ou 1 Roulette Coin, que também sai no Battle Pass. A chance de prêmio lendário é de 0,9% e a de prêmio comum é de 48,3%.",
    "link": "https://hero-ot.com/wiki/roleta"
+  },
+  {
+   "nome": "Bingo Hero",
+   "texto": "Evento ao vivo da staff, aberto pelo Hub de Features. Cartela de linha (rodadas 1 a 3) e cartela cheia (Bingão), cada uma por 250 Crystal Coins ou 500 Hero Coins. As bolas marcam sozinhas: fechou, aperte BINGO! em 10 segundos. O prêmio cai na Store Inbox.",
+   "link": "https://hero-ot.com/wiki/bingo-hero"
   }
  ],
  "outfit_bonus": {
   "link": "https://hero-ot.com/wiki/outfit-mount-bonus",
-  "meta": "Complete o outfit com os dois addons e clique em Claim. A cada 10 outfits resgatados o bônus sobe, até o máximo com 150. Vale o tempo todo, sem precisar usar o outfit.",
+  "meta": "Complete o outfit com os dois addons e clique em Claim. A cada 10 outfits resgatados o bônus sobe (13 marcos), até o máximo com 130 outfits. Vale o tempo todo, sem precisar usar o outfit.",
   "bonus": [
    [
     "Dano (todos os elementos)",
@@ -393,7 +413,7 @@
   ]
  },
  "mount_bonus": {
-  "meta": "Cada montaria resgatada dá um bônus fixo pelo tier, e todos se somam. Também precisa clicar em Claim.",
+  "meta": "Cada montaria resgatada dá um bônus fixo pelo tier, e todos se somam. Também precisa clicar em Claim. As resistências do Outfit e do Mount Bonus juntas reduzem no máximo 15% de cada tipo de dano.",
   "tiers": [
    [
     "S",

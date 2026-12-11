@@ -2,7 +2,7 @@
  "id": "heroot",
  "nome": "HeroOT",
  "site": "https://hero-ot.com",
- "status": "Open beta desde 06/11/2026",
+ "status": "Pré-cadastro aberto para o lançamento (o open beta começou em 06/11/2026)",
  "resumo": "Servidor com mapa do Tibia oficial e experiência por estágios: sobe rápido no começo e vai desacelerando com o level.",
  "sistemas": [
   {
@@ -284,6 +284,15 @@
  "regras_fonte": "https://hero-ot.com/regras",
  "novidades": [
   {
+   "data": "Dezembro de 2026",
+   "titulo": "Pré-cadastro aberto",
+   "link": "https://hero-ot.com/pre-cadastro",
+   "itens": [
+    "Crie a conta antes do lançamento e garanta o nome. Pelo link do Jantar o cupom JANTAR10 já vem aplicado.",
+    "A cada meta de contas criadas a comunidade libera um prêmio para sorteio: mouse, teclado, headset e cadeira gamer já foram liberados; o próximo é um notebook gamer com 5.000 contas."
+   ]
+  },
+  {
    "data": "08/12/2026",
    "titulo": "Wiki: World Chest e Bingo Hero",
    "link": "https://hero-ot.com/wiki/alteracoes",
@@ -563,7 +572,7 @@
  "comece": [
   {
    "nome": "Crie a conta",
-   "texto": "Use o link do Jantar. Quando for comprar Hero Coins, o cupom JANTAR10 dá mais 10%."
+   "texto": "Use o link do Jantar: ele abre o pré-cadastro com o cupom JANTAR10 já aplicado e garante o nome da sua conta antes do lançamento. Quando for comprar Hero Coins, o cupom dá mais 10%."
   },
   {
    "nome": "Escolha a vocação",

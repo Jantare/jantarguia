@@ -43,6 +43,21 @@
    "nome": "World Chest (baús do mundo)",
    "texto": "Baús que aparecem nas hunts, com aviso no chat e pista de quente ou frio. Small a cada 40 min (qualquer level), Medium a cada 2 h, Epic a cada 4 h e Large todo dia às 20:00 (os três últimos só level 150+). Em volta do baú há uma arena PVP sem skull e sem perda ao morrer. Prêmios: poções, runas, tokens, Exalted core, XP Boost, Mount/Outfit Box e Online Points.",
    "link": "https://hero-ot.com/wiki/world-chest"
+  },
+  {
+   "nome": "Dungeons",
+   "texto": "Masmorras sorteadas a cada portal, sozinho ou em grupo. Os portais nascem a cada 5 minutos, quase sempre perto de quem está caçando, com monstros da mesma força da hunt em volta. São 3 salas de combate e um chefe, em até 40 minutos. Os monstros não dropam nada: o loot está nos baús de cada sala. A primeira dungeon do dia melhora o baú do chefe. A morte é normal e o PVP vale a partir do 150.",
+   "link": "https://hero-ot.com/wiki/dungeons"
+  },
+  {
+   "nome": "Party Finder",
+   "texto": "Anuncie sua hunt ou ache um grupo sem gritar no chat. Filtra por vocação, level e objetivo (EXP, Bestiary, Boss, Quest ou Task) e mostra o quanto o grupo combina com você. Fica no Hub de Features, no card Partys. A party fecha em 5 jogadores.",
+   "link": "https://hero-ot.com/wiki/party-finder"
+  },
+  {
+   "nome": "Buffs & Stats",
+   "texto": "Uma janela com suas resistências, crítico, leech e efeitos de forja, mais os buffs ativos e o tempo que falta: prey, XP Boost, imbuements e blessings. Abra antes de uma hunt longa.",
+   "link": "https://hero-ot.com/wiki/buffs-stats"
   }
  ],
  "itens": {},
@@ -273,6 +288,11 @@
   {
    "nome": "Tasks",
    "texto": "Bounty Task pede level mínimo por dificuldade: Adept 30, Expert 150 e Master 300. A XP das Bounty e Weekly Tasks não é multiplicada pelo stage."
+  },
+  {
+   "nome": "Shrines do Monk",
+   "texto": "A wiki tem o /navi de cada shrine da The Way of the Monk: copie e cole no chat do jogo para ser guiado. São 4 em Dawnport e mais 10 em ordem, do level 6 ao 275. Antes das 10, fale pilgrimage com a Enpa-Deia Pema, em Blue Valley.",
+   "link": "https://hero-ot.com/wiki/shrines-do-monk"
   }
  ],
  "regras": [
@@ -283,6 +303,17 @@
  ],
  "regras_fonte": "https://hero-ot.com/regras",
  "novidades": [
+  {
+   "data": "23/12/2026",
+   "titulo": "Wiki: Dungeons, Party Finder e Buffs & Stats",
+   "link": "https://hero-ot.com/wiki/alteracoes",
+   "itens": [
+    "Dungeons: portais no mapa levam a salas sorteadas com chefe no fim e loot em baús.",
+    "Party Finder: anuncie ou procure party por vocação, level e objetivo.",
+    "Buffs & Stats: resistências, crítico e buffs ativos numa janela só.",
+    "Também entraram as páginas do Pacote Fundador e das shrines do Monk, com o /navi de cada uma."
+   ]
+  },
   {
    "data": "Dezembro de 2026",
    "titulo": "Pré-cadastro aberto",
@@ -369,7 +400,7 @@
   },
   {
    "nome": "VIP",
-   "texto": "Vale para a conta toda. Não é preciso VIP para jogar: tudo que é premium no Tibia já é liberado de graça.",
+   "texto": "Vale para a conta toda: +10% de XP, +5% de chance de crítico, regeneração extra, 20% menos perda ao morrer, Online Points em dobro e as 7 blessings no Henricus (sem VIP são 5). Não é preciso VIP para jogar: tudo que é premium no Tibia já é liberado de graça.",
    "link": "https://hero-ot.com/wiki/vip"
   },
   {
@@ -381,6 +412,11 @@
    "nome": "Bingo Hero",
    "texto": "Evento ao vivo da staff, aberto pelo Hub de Features. Cartela de linha (rodadas 1 a 3) e cartela cheia (Bingão), cada uma por 250 Crystal Coins ou 500 Hero Coins. As bolas marcam sozinhas: fechou, aperte BINGO! em 10 segundos. O prêmio cai na Store Inbox.",
    "link": "https://hero-ot.com/wiki/bingo-hero"
+  },
+  {
+   "nome": "Pacote Fundador",
+   "texto": "Pacotes pagos na loja do site: Ouro (R$ 99,90), Platina (R$ 199,90), Cristal (R$ 299,90) e Rubi (R$ 499,90). Todos trazem Hero Coins, Hero Loot Pouch (com auto loot) e Hero Reward Shrine para a casa. Só o Rubi traz o outfit e a montaria Founder.",
+   "link": "https://hero-ot.com/wiki/pacote-fundador"
   }
  ],
  "outfit_bonus": {
@@ -576,7 +612,7 @@
   },
   {
    "nome": "Escolha a vocação",
-   "texto": "Todo personagem novo começa em Thais. Abra a rota da sua vocação e siga pela faixa de level: hunt, set e magias.",
+   "texto": "Todo personagem novo começa em Newhaven, a ilha de iniciante. Abra a rota da sua vocação e siga pela faixa de level: hunt, set e magias.",
    "ir": [
     [
      "Knight",
@@ -636,7 +672,7 @@
   },
   {
    "nome": "Outfit dá poder",
-   "texto": "Outfit completo e resgatado soma bônus permanente, até +7% de dano, +10% de XP e +10 de skill com 150 outfits. Não precisa usar.",
+   "texto": "Outfit completo e resgatado soma bônus permanente, até +7% de dano, +10% de XP e +10 de skill com 130 outfits. Não precisa usar.",
    "ir": [
     [
      "Como conseguir cada outfit",
@@ -679,6 +715,10 @@
   {
    "nome": "Premium grátis",
    "texto": "Promoção, Market, casas e áreas premium liberadas para todos. O VIP é só um extra."
+  },
+  {
+   "nome": "Dungeons no meio da hunt",
+   "texto": "Um portal pode abrir perto de você enquanto caça. Limpe as salas, mate o chefe e leve o baú, com chance de Mount Box, Outfit Box e até item com tier nos mais raros."
   }
  ]
 }

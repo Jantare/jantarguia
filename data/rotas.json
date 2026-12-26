@@ -1250,16 +1250,16 @@
       {
        "m": "Naga Warrior",
        "onde": "Marapur (Nagas)",
-       "lv": "450+",
+       "lv": "400+",
        "nota": "Hunt solo do Knight nessa faixa. Use proteção de terra e energia.",
        "exp": 5480,
        "hp": 5530,
        "img": "img/monstros/naga-warrior.webp",
-       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Marapur%20%28Nagas%29%20solo%20450",
+       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Marapur%20%28Nagas%29%20solo%20400",
        "modo": "solo",
-       "xph": 5000000,
-       "profit": 500000,
-       "fxp": "tpv"
+       "xph": 5600000,
+       "profit": 800000,
+       "fxp": "tp"
       },
       {
        "m": "Shock Head",

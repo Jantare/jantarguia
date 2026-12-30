@@ -347,8 +347,8 @@
     const cur = IMBU.rec[st.imbuVoc] ? st.imbuVoc : "knight";
     const r = IMBU.rec[cur];
     const groups = ["Ataque", "Proteção", "Skill", "Suporte"];
-    return `<div class="page-h"><h1>Imbuements</h1>
-      <p class="intro">O que colocar em cada item da sua vocação e do que você precisa para fazer cada imbuement. Imbuement faz muita diferença no gasto de potion e na XP: não cace sem.</p></div>
+    return `<div class="page-h"><h1>Imbuements do Tibia: itens e o melhor por vocação</h1>
+      <p class="intro">O que colocar em cada item da sua vocação, os materiais de cada imbuement e qual monstro dropa cada um. Imbuement faz muita diferença no gasto de potion e na XP: não cace sem.</p></div>
       <section class="resumo">
         <div class="resumo-h"><span class="path-kicker">Recomendado por vocação</span><h2>${esc(r.nome)}</h2></div>
         <div class="chips">${vocs.map(([id, v]) => `<button class="chip" type="button" data-imbu="${id}" aria-pressed="${id === cur}">${esc(v.nome)}</button>`).join("")}</div>
@@ -366,8 +366,11 @@
           <div class="q-head"><span class="name">${esc(x.nome)}</span><span class="req">${esc(x.efeito)}</span></div>
           <div class="line"><b>Onde:</b> ${esc(x.onde)}</div>
           <div class="imbu-lv">${x.niveis.map((n, i) => `<div><span class="how-t">${esc(n.n)}</span><b>${esc(n.v)}</b><span class="imbu-items">${x.itens[i].map(t => { const m = t.match(/^(\d+) (.+)$/), novo = i === 0 || !x.itens[i - 1].includes(t); return `<span class="imbu-it${novo ? " novo" : ""}"><b>${esc(m[1])}x</b> ${esc(m[2])}</span>`; }).join("")}</span></div>`).join("")}</div>
+          <div class="line"><b>Quem dropa os materiais:</b><ul class="imbu-drop">${x.itens[x.itens.length - 1].map(t => { const n = t.replace(/^\d+ /, ""); return `<li><b>${esc(n)}:</b> ${esc((IMBU.materiais[n] || []).join(", "))}</li>`; }).join("")}</ul></div>
+          <div class="line"><b>Libera o powerful:</b> ${esc(x.libera)}.</div>
         </article>`).join("")}</div></section>`).join("")}
-      <p class="foot-note">${esc(IMBU.fonte)}</p>`;
+      <section class="home-block"><h2 class="block-h">Perguntas frequentes sobre imbuement</h2><div class="faq-l">${IMBU.faq.map(([q, r]) => `<details class="loot-faq"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("")}</div></section>
+      <p class="foot-note">${esc(IMBU.fonte)} A lista mostra os principais monstros que dropam; alguns materiais também caem de bosses.</p>`;
   }
 
   function filterQuests() {
@@ -469,15 +472,19 @@
   }
   function charmsView() {
     const C = CHARMS, vn = id => (BASE.vocacoes.find(v => v.id === id) || {}).nome || id;
-    return `<div class="page-h"><h1>Charms</h1>
+    return `<div class="page-h"><h1>Charms do Tibia: major e minor por vocação</h1>
       <p class="intro">Charms são bônus que você liga em um monstro depois de completar o Bestiary dele. Veja como funcionam, quanto custam e quais pegar primeiro na sua vocação.</p></div>
       <div class="sbox"><span class="how-t">Como funciona</span><ul class="ch-list">${C.como.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <h2>O que pegar primeiro</h2>
       <div class="ch-vocs">${C.vocacoes.map(v => `<article class="card"><span class="name">${esc(vn(v.id))}</span><ul class="ch-list">${v.dicas.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("")}</div>
+      <h2 id="minor-por-classe">Minor charms por vocação</h2>
+      <ul class="ch-list">${C.minor_como.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="ch-vocs">${C.vocacoes.map(v => `<article class="card"><h3 class="name">Minor charms para ${esc(vn(v.id))}</h3><ol class="ch-list">${v.minor.map(x => `<li>${esc(x)}</li>`).join("")}</ol></article>`).join("")}</div>
+      <p class="muted">${esc(C.minor_nota)} <a href="imbuements/">Ver os imbuements</a></p>
       <h2>Major charms</h2>
       <div class="loot-scroll"><table class="loot-t ch-t"><thead><tr><th>Charm</th><th>Tipo</th><th>Efeito</th><th>Custo (pontos)</th></tr></thead><tbody>
       ${C.major.map(c => `<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td class="nw">${esc(c[3])}</td></tr>`).join("")}</tbody></table></div>
-      <h2>Minor charms</h2>
+      <h2>Lista de minor charms</h2>
       <div class="loot-scroll"><table class="loot-t ch-t"><thead><tr><th>Charm</th><th>Efeito</th></tr></thead><tbody>
       ${C.minor.map(c => `<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</tbody></table></div>
       <p class="muted">Custos dos 3 estágios. Fonte: ${esc(C.fonte)}. As dicas por vocação são sugestão do guia; ajuste para a sua hunt.</p>`;
@@ -862,9 +869,9 @@ Exemplo Druid
   const PAGE_META = {
     inicio: ["Jantar Guia: rota de Tibia do level 8 ao 1000, hunts e drops", DEFAULT_DESC],
     quests: ["Quests do Tibia por level: acessos, bosses e itens | Jantar Guia", "As quests do Tibia que mais valem a pena em cada faixa de level: acessos, descontos, bosses, itens, outfits e montarias."],
-    imbuements: ["Imbuements por vocação: o que imbuir em cada item | Jantar Guia", "O que imbuir em cada item de Knight, Paladin, Sorcerer, Druid e Monk, com os materiais de cada imbuement."],
+    imbuements: ["Imbuements Tibia: itens, onde dropam e o melhor por vocação | Jantar Guia", "Itens de cada imbuement do Tibia e quais monstros dropam, a quest para imbuir, custos e o que colocar em cada item de Knight, Paladin, Sorcerer, Druid e Monk."],
     outfits: ["Outfits e montarias do Tibia: como conseguir | Jantar Guia", "Como conseguir cada montaria e outfit do Tibia jogando, com as da loja separadas."],
-    charms: ["Charms do Tibia: quais pegar em cada vocação | Jantar Guia", "Lista de todos os charms do Tibia com efeito e custo, como funcionam e quais pegar primeiro em Knight, Paladin, Sorcerer, Druid e Monk."],
+    charms: ["Charms do Tibia: major e minor charms por vocação | Jantar Guia", "Todos os major e minor charms do Tibia com efeito e custo, e quais pegar primeiro no Knight, Paladin, Sorcerer, Druid e Monk."],
     calculadora: ["Calculadora de level do Tibia: quanto tempo até o próximo level | Jantar Guia", "Calcule quanta XP falta e quantas horas de hunt você precisa até o level que quer, seguindo a rota do guia, com stamina, XP Boost e prey."],
     lootsplit: ["Loot Split: dividir o party loot no Tibia | Jantar Guia", "Divida o party loot da hunt: cole o texto do Party Hunt Analyser do Tibia e veja quanto cada jogador recebe e quem transfere para quem."],
     monstros: ["Monstros e bosses do Tibia: onde ficam e o que dropam | Jantar Guia", "Monstros e bosses do Tibia: onde ficam, level para caçar, o que dropam com a chance de drop e vídeos de cada um."]

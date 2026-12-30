@@ -19,7 +19,7 @@
   ]
  ],
  "dicas": [
-  "Libere com a primeira parte da Forgotten Knowledge Quest (basic e intricate). O powerful precisa de mais quests.",
+  "Libere com a primeira parte da Forgotten Knowledge Quest: ela abre o basic e o intricate (o intricate só para conta premium). O powerful pede outra quest ou boss, e cada card abaixo diz qual.",
   "Cada imbuement dura 20 horas de uso. Os de combate só gastam em combate; Swiftness e Featherweight gastam o tempo todo.",
   "Strike, Vampirism e Void podem ser feitos com Gold Tokens no NPC: 2 (basic), 4 (intricate) ou 6 (powerful). Às vezes sai mais barato.",
   "Imbuement Scroll: imbua no pergaminho e aplique depois no item. Não dá para fazer basic em scroll.",
@@ -59,7 +59,8 @@
     ]
    ],
    "onde": "Todas as armas",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar o The Last Lore Keeper (Forgotten Knowledge) ou completar a Heart of Destruction"
   },
   {
    "nome": "Vampirism",
@@ -93,7 +94,8 @@
     ]
    ],
    "onde": "Armas e armaduras",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar a Lady Tenebris (Forgotten Knowledge) ou completar a Heart of Destruction"
   },
   {
    "nome": "Void",
@@ -127,7 +129,8 @@
     ]
    ],
    "onde": "Armas e capacetes",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar o Soul of Dragonking Zyrtarch (Forgotten Knowledge) ou completar a Heart of Destruction"
   },
   {
    "nome": "Scorch",
@@ -161,7 +164,8 @@
     ]
    ],
    "onde": "Armas corpo a corpo, arcos e bestas",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar o Soul of Dragonking Zyrtarch (Forgotten Knowledge)"
   },
   {
    "nome": "Venom",
@@ -195,7 +199,8 @@
     ]
    ],
    "onde": "Armas corpo a corpo, arcos e bestas",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar o The Enraged Thorn Knight (Forgotten Knowledge)"
   },
   {
    "nome": "Frost",
@@ -229,7 +234,8 @@
     ]
    ],
    "onde": "Armas corpo a corpo, arcos e bestas",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar o Melting Frozen Horror (Forgotten Knowledge)"
   },
   {
    "nome": "Electrify",
@@ -263,7 +269,8 @@
     ]
    ],
    "onde": "Armas corpo a corpo, arcos e bestas",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar o Lloyd (Forgotten Knowledge)"
   },
   {
    "nome": "Reap",
@@ -297,7 +304,8 @@
     ]
    ],
    "onde": "Armas corpo a corpo, arcos e bestas",
-   "grupo": "Ataque"
+   "grupo": "Ataque",
+   "libera": "matar a Lady Tenebris (Forgotten Knowledge)"
   },
   {
    "nome": "Lich Shroud",
@@ -331,7 +339,8 @@
     ]
    ],
    "onde": "Armaduras, escudos e spellbooks",
-   "grupo": "Proteção"
+   "grupo": "Proteção",
+   "libera": "matar a Lady Tenebris (Forgotten Knowledge)"
   },
   {
    "nome": "Snake Skin",
@@ -365,7 +374,8 @@
     ]
    ],
    "onde": "Armaduras, escudos e spellbooks",
-   "grupo": "Proteção"
+   "grupo": "Proteção",
+   "libera": "matar o The Enraged Thorn Knight (Forgotten Knowledge)"
   },
   {
    "nome": "Dragon Hide",
@@ -399,7 +409,8 @@
     ]
    ],
    "onde": "Armaduras, escudos e spellbooks",
-   "grupo": "Proteção"
+   "grupo": "Proteção",
+   "libera": "matar o Soul of Dragonking Zyrtarch (Forgotten Knowledge)"
   },
   {
    "nome": "Quara Scale",
@@ -433,7 +444,8 @@
     ]
    ],
    "onde": "Armaduras, escudos e spellbooks",
-   "grupo": "Proteção"
+   "grupo": "Proteção",
+   "libera": "matar o Melting Frozen Horror (Forgotten Knowledge)"
   },
   {
    "nome": "Cloud Fabric",
@@ -467,7 +479,8 @@
     ]
    ],
    "onde": "Armaduras, escudos e spellbooks",
-   "grupo": "Proteção"
+   "grupo": "Proteção",
+   "libera": "matar o Lloyd (Forgotten Knowledge)"
   },
   {
    "nome": "Demon Presence",
@@ -501,7 +514,8 @@
     ]
    ],
    "onde": "Armaduras, escudos e spellbooks",
-   "grupo": "Proteção"
+   "grupo": "Proteção",
+   "libera": "matar o The Time Guardian (Forgotten Knowledge)"
   },
   {
    "nome": "Vibrancy",
@@ -535,7 +549,8 @@
     ]
    ],
    "onde": "Botas",
-   "grupo": "Proteção"
+   "grupo": "Proteção",
+   "libera": "completar a The Dream Courts Quest"
   },
   {
    "nome": "Swiftness",
@@ -569,7 +584,8 @@
     ]
    ],
    "onde": "Botas",
-   "grupo": "Suporte"
+   "grupo": "Suporte",
+   "libera": "matar o Lloyd (Forgotten Knowledge)"
   },
   {
    "nome": "Featherweight",
@@ -603,7 +619,8 @@
     ]
    ],
    "onde": "Mochilas",
-   "grupo": "Suporte"
+   "grupo": "Suporte",
+   "libera": "completar a Dangerous Depths Quest"
   },
   {
    "nome": "Epiphany",
@@ -637,7 +654,8 @@
     ]
    ],
    "onde": "Wands, rods e capacetes de mago",
-   "grupo": "Skill"
+   "grupo": "Skill",
+   "libera": "matar o The Last Lore Keeper (Forgotten Knowledge) ou completar a Heart of Destruction"
   },
   {
    "nome": "Punch",
@@ -671,7 +689,8 @@
     ]
    ],
    "onde": "Capacetes e armas de punho",
-   "grupo": "Skill"
+   "grupo": "Skill",
+   "libera": "matar o Lloyd (Forgotten Knowledge)"
   },
   {
    "nome": "Chop",
@@ -705,7 +724,8 @@
     ]
    ],
    "onde": "Capacetes e machados",
-   "grupo": "Skill"
+   "grupo": "Skill",
+   "libera": "matar o The Enraged Thorn Knight (Forgotten Knowledge)"
   },
   {
    "nome": "Slash",
@@ -739,7 +759,8 @@
     ]
    ],
    "onde": "Capacetes e espadas",
-   "grupo": "Skill"
+   "grupo": "Skill",
+   "libera": "matar o The Enraged Thorn Knight (Forgotten Knowledge)"
   },
   {
    "nome": "Bash",
@@ -773,7 +794,8 @@
     ]
    ],
    "onde": "Capacetes e clavas",
-   "grupo": "Skill"
+   "grupo": "Skill",
+   "libera": "matar o The Enraged Thorn Knight (Forgotten Knowledge)"
   },
   {
    "nome": "Precision",
@@ -807,7 +829,8 @@
     ]
    ],
    "onde": "Capacetes, arcos e bestas",
-   "grupo": "Skill"
+   "grupo": "Skill",
+   "libera": "matar o The Time Guardian (Forgotten Knowledge)"
   },
   {
    "nome": "Blockade",
@@ -841,7 +864,8 @@
     ]
    ],
    "onde": "Capacetes, escudos e spellbooks",
-   "grupo": "Skill"
+   "grupo": "Skill",
+   "libera": "matar o Melting Frozen Horror (Forgotten Knowledge)"
   }
  ],
  "rec": {
@@ -1011,5 +1035,332 @@
    ]
   }
  },
- "video": "https://www.youtube.com/watch?v=zC0CVpmAxzw"
+ "video": "https://www.youtube.com/watch?v=zC0CVpmAxzw",
+ "materiais": {
+  "Battle Stone": [
+   "Behemoth",
+   "Armadile",
+   "Ogre Brute"
+  ],
+  "Blazing Bone": [
+   "Hellhound",
+   "Lava Golem",
+   "Magma Crawler",
+   "Weeper"
+  ],
+  "Bloody Pincers": [
+   "Blood Crab",
+   "Deepsea Blood Crab",
+   "Thanatursus"
+  ],
+  "Brimstone Fangs": [
+   "Brimstone Bug",
+   "Sulphur Scuttler"
+  ],
+  "Brimstone Shell": [
+   "Brimstone Bug",
+   "Sulphur Scuttler"
+  ],
+  "Broken Shamanic Staff": [
+   "Orc Shaman",
+   "Ogre Shaman",
+   "Ogre Sage",
+   "Orc Cult Priest"
+  ],
+  "Compass": [
+   "Pirate Marauder",
+   "Pirate Cutthroat",
+   "Pirate Buccaneer",
+   "Pirate Corsair"
+  ],
+  "Crawler Head Plating": [
+   "Crawler",
+   "Shadowstalker"
+  ],
+  "Crystallized Anger": [
+   "Breach Brood"
+  ],
+  "Cultish Mask": [
+   "Enlightened of the Cult"
+  ],
+  "Cultish Robe": [
+   "Novice of the Cult",
+   "Acolyte of the Cult",
+   "Adept of the Cult",
+   "Orc Cultist"
+  ],
+  "Cyclops Toe": [
+   "Cyclops",
+   "Cyclops Drone",
+   "Cyclops Smith"
+  ],
+  "Damselfly Wing": [
+   "Emerald Damselfly"
+  ],
+  "Deepling Warts": [
+   "Deepling Warrior",
+   "Deepling Elite",
+   "Deathling Scout",
+   "Deathling Spellsinger"
+  ],
+  "Demon Horn": [
+   "Demon"
+  ],
+  "Demonic Skeletal Hand": [
+   "Demon Skeleton"
+  ],
+  "Draken Sulphur": [
+   "Draken Spellweaver",
+   "Draken Elite"
+  ],
+  "Elven Hoof": [
+   "Forest Fury",
+   "Elder Forest Fury"
+  ],
+  "Elven Scouting Glass": [
+   "Elf Scout"
+  ],
+  "Elvish Talisman": [
+   "Elf",
+   "Elf Scout",
+   "Elf Arcanist",
+   "Crazed Summer Rearguard"
+  ],
+  "Energy Vein": [
+   "Reality Reaver",
+   "Dreadful Disruptor",
+   "Tunnel Tyrant"
+  ],
+  "Fairy Wings": [
+   "Twisted Pooka",
+   "Dark Faun",
+   "Boogy",
+   "Candy Floss Elemental"
+  ],
+  "Fiery Heart": [
+   "Blazing Fire Elemental",
+   "Hellhound",
+   "Lava Golem",
+   "Magma Crawler"
+  ],
+  "Flask of Embalming Fluid": [
+   "Mummy",
+   "Elder Mummy"
+  ],
+  "Frazzle Skin": [
+   "Frazzlemaw",
+   "Guzzlemaw"
+  ],
+  "Frosty Heart": [
+   "Ice Golem",
+   "Frost Dragon Hatchling",
+   "Icecold Book",
+   "Squid Warden"
+  ],
+  "Gloom Wolf Fur": [
+   "Gloom Wolf"
+  ],
+  "Gold-Brocaded Cloth": [
+   "Iks Pututu",
+   "Iks Aucar",
+   "Iks Chuka",
+   "Mitmah Scout"
+  ],
+  "Goosebump Leather": [
+   "Retching Horror"
+  ],
+  "Green Dragon Leather": [
+   "Dragon (esfolando o corpo)"
+  ],
+  "Green Dragon Scale": [
+   "Dragon"
+  ],
+  "Hellspawn Tail": [
+   "Hellspawn",
+   "Flameborn"
+  ],
+  "Lion's Mane": [
+   "Lion",
+   "Werelion",
+   "Werelioness",
+   "White Lion"
+  ],
+  "Little Bowl of Myrrh": [
+   "Putrid Mummy"
+  ],
+  "Mantassin Tail": [
+   "Quara Mantassin",
+   "Quara Looter"
+  ],
+  "Metal Spike": [
+   "Destroyer",
+   "Bretzecutioner"
+  ],
+  "Mooh'tah Shell": [
+   "Mooh'Tah Warrior",
+   "Moohtant Wallbreaker"
+  ],
+  "Moohtant Horn": [
+   "Moohtant",
+   "Moohtant Wallbreaker"
+  ],
+  "Mystical Hourglass": [
+   "Grim Reaper"
+  ],
+  "Ogre Nose Ring": [
+   "Ogre Brute",
+   "Ogre Savage",
+   "Ogre Shaman",
+   "Ogre Ruffian"
+  ],
+  "Orc Tooth": [
+   "Orc Berserker",
+   "Orc Leader",
+   "Orc Warlord",
+   "Orc Warrior"
+  ],
+  "Peacock Feather Fan": [
+   "Dawnfire Asura",
+   "Midnight Asura",
+   "Frost Flower Asura"
+  ],
+  "Petrified Scream": [
+   "Banshee"
+  ],
+  "Piece of Dead Brain": [
+   "Braindeath",
+   "Brain Squid",
+   "Rage Squid"
+  ],
+  "Piece of Scarab Shell": [
+   "Scarab"
+  ],
+  "Piece of Swampling Wood": [
+   "Swampling"
+  ],
+  "Pile of Grave Earth": [
+   "Ghoul",
+   "Gravedigger"
+  ],
+  "Poisonous Slime": [
+   "Toad",
+   "Lancer Beetle",
+   "Blood Beast",
+   "Diremaw"
+  ],
+  "Polar Bear Paw": [
+   "Polar Bear"
+  ],
+  "Protective Charm": [
+   "Amazon",
+   "Valkyrie"
+  ],
+  "Quill": [
+   "Knowledge Elemental",
+   "Animated Feather",
+   "Icecold Book"
+  ],
+  "Rope Belt": [
+   "Dark Monk",
+   "Monk",
+   "Grave Robber",
+   "Novice of the Cult"
+  ],
+  "Rorc Feather": [
+   "Rorc"
+  ],
+  "Sabretooth": [
+   "Sabretooth",
+   "Mutated Tiger",
+   "Midnight Panther"
+  ],
+  "Seacrest Hair": [
+   "Seacrest Serpent"
+  ],
+  "Silencer Claws": [
+   "Silencer"
+  ],
+  "Slime Heart": [
+   "Blood Beast",
+   "Cave Devourer",
+   "Brain Squid"
+  ],
+  "Snake Skin": [
+   "Serpent Spawn"
+  ],
+  "Some Grimeleech Wings": [
+   "Grimeleech"
+  ],
+  "Strand of Medusa Hair": [
+   "Medusa"
+  ],
+  "Swamp Grass": [
+   "Swamp Troll"
+  ],
+  "Tarantula Egg": [
+   "Tarantula"
+  ],
+  "Thick Fur": [
+   "Mammoth",
+   "Clomp"
+  ],
+  "Vampire Teeth": [
+   "Vampire",
+   "Vampire Bride",
+   "Vampire Viscount",
+   "Vicious Manbat"
+  ],
+  "Vexclaw Talon": [
+   "Vexclaw"
+  ],
+  "War Crystal": [
+   "War Golem",
+   "Ironblight"
+  ],
+  "Warmaster's Wristguards": [
+   "Draken Warmaster"
+  ],
+  "Waspoid Wing": [
+   "Waspoid"
+  ],
+  "Wereboar Hooves": [
+   "Wereboar"
+  ],
+  "Winter Wolf Fur": [
+   "Winter Wolf"
+  ],
+  "Wyrm Scale": [
+   "Wyrm",
+   "Elder Wyrm"
+  ],
+  "Wyvern Talisman": [
+   "Wyvern"
+  ]
+ },
+ "faq": [
+  [
+   "Qual quest fazer para imbuir itens no Tibia?",
+   "A primeira parte da Forgotten Knowledge Quest. Com ela você já faz o imbuement basic e, se for premium, o intricate. O powerful é liberado matando os bosses da Forgotten Knowledge ou completando outras quests, como Heart of Destruction, Dangerous Depths e The Dream Courts."
+  ],
+  [
+   "Quais itens preciso para o imbuement de crítico, life leech e mana leech?",
+   "No powerful: Strike (crítico) usa 20 Protective Charm, 25 Sabretooth e 5 Vexclaw Talon. Vampirism (life leech) usa 25 Vampire Teeth, 15 Bloody Pincers e 5 Piece of Dead Brain. Void (mana leech) usa 25 Rope Belt, 25 Silencer Claws e 5 Some Grimeleech Wings. Também dá para pagar 6 Gold Tokens em cada um."
+  ],
+  [
+   "Quanto custa e quanto dura um imbuement?",
+   "A máquina cobra 7.500 gp no basic, 60.000 gp no intricate e 250.000 gp no powerful, além dos materiais. Cada imbuement dura 20 horas de uso."
+  ],
+  [
+   "Free account pode usar imbuement?",
+   "Pode. Depois da primeira parte da quest, a free account faz o basic na máquina. Para usar o intricate ou o powerful, precisa do Imbuement Scroll."
+  ],
+  [
+   "O que é o Imbuement Scroll?",
+   "É um pergaminho com o imbuement pronto, nos níveis intricate e powerful. Qualquer jogador pode usar, em qualquer lugar, e ele pode ser vendido ou trocado."
+  ],
+  [
+   "Qual imbuement colocar na boots?",
+   "Swiftness, que aumenta a velocidade. Em hunt com paralyze, troque por Vibrancy, que tem chance de tirar a paralisia."
+  ]
+ ]
 }

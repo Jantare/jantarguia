@@ -150,7 +150,7 @@ def pag_quests():
 
 
 def pag_imbuements():
-    h = ["<h1>Imbuements por vocação</h1>", ul([e(x) for x in IMBU["dicas"]]),
+    h = ["<h1>Imbuements do Tibia: itens e o melhor por vocação</h1>", ul([e(x) for x in IMBU["dicas"]]),
          "<h2>Custos</h2>", ul([e(f"{a}: {b}") for a, b in IMBU["custos"]])]
     for r in IMBU["rec"].values():
         h.append(f'<section><h2>Imbuements de {e(r["nome"])}</h2>')
@@ -158,7 +158,10 @@ def pag_imbuements():
     h.append("<h2>Lista de imbuements</h2>")
     for i in IMBU["lista"]:
         h.append(f'<section><h3>{e(i["nome"])}: {e(i["efeito"])}</h3><p>{e(i.get("onde") or "")}</p>')
-        h.append(ul([e(f'{n["n"]}: {n["v"]} · ' + ", ".join(m)) for n, m in zip(i["niveis"], i["itens"])]) + "</section>")
+        h.append(ul([e(f'{n["n"]}: {n["v"]} · ' + ", ".join(m)) for n, m in zip(i["niveis"], i["itens"])])
+                 + "<p>Quem dropa os materiais:</p>" + ul([e(f'{n}: ' + ", ".join(IMBU["materiais"][n])) for n in (re.sub(r"^\d+ ", "", t) for t in i["itens"][-1])])
+                 + f'<p>Libera o powerful: {e(i["libera"])}.</p></section>')
+    h.append("<h2>Perguntas frequentes sobre imbuement</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(r)}</p>" for q, r in IMBU["faq"]))
     return "".join(h)
 
 
@@ -192,11 +195,13 @@ def pag_charms():
     import json as _j, os as _o
     c = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "data", "charms.json"), encoding="utf-8"))
     nome = {v["id"]: v["nome"] for v in VOCS}
-    return ("<h1>Charms</h1><p>Charms são bônus que você liga em um monstro depois de completar o Bestiary dele.</p>"
+    return ("<h1>Charms do Tibia: major e minor por vocação</h1><p>Charms são bônus que você liga em um monstro depois de completar o Bestiary dele.</p>"
             "<h2>Como funciona</h2>" + ul([e(x) for x in c["como"]])
             + "".join(f'<h2>Charms para {e(nome.get(v["id"], v["id"]))}</h2>' + ul([e(x) for x in v["dicas"]]) for v in c["vocacoes"])
+            + "<h2>Minor charms por vocação</h2>" + ul([e(x) for x in c["minor_como"]])
+            + "".join(f'<h3>Minor charms para {e(nome.get(v["id"], v["id"]))}</h3>' + ul([e(x) for x in v["minor"]]) for v in c["vocacoes"]) + f'<p>{e(c["minor_nota"])}</p>'
             + "<h2>Major charms</h2>" + ul([f"{e(a)} ({e(b)}): {e(x)} Custo: {e(y)} pontos." for a, b, x, y in c["major"]])
-            + "<h2>Minor charms</h2>" + ul([f"{e(a)}: {e(x)}" for a, x in c["minor"]]))
+            + "<h2>Lista de minor charms</h2>" + ul([f"{e(a)}: {e(x)}" for a, x in c["minor"]]))
 
 
 def pag_calculadora():
@@ -257,16 +262,16 @@ for v in VOCS:
 PAGS += [
     ("quests", "Quests do Tibia por level: acessos, bosses e itens | Jantar Guia",
      "As quests do Tibia que mais valem a pena em cada faixa de level: acessos, descontos, bosses, itens, outfits e montarias.", pag_quests()),
-    ("imbuements", "Imbuements por vocação: o que imbuir em cada item | Jantar Guia",
-     "O que imbuir em cada item de Knight, Paladin, Sorcerer, Druid e Monk, com os materiais de cada imbuement.", pag_imbuements()),
+    ("imbuements", "Imbuements Tibia: itens, onde dropam e o melhor por vocação | Jantar Guia",
+     "Itens de cada imbuement do Tibia e quais monstros dropam, a quest para imbuir, custos e o que colocar em cada item de Knight, Paladin, Sorcerer, Druid e Monk.", pag_imbuements()),
     ("outfits", "Outfits e montarias do Tibia: como conseguir | Jantar Guia",
      "Como conseguir cada montaria e outfit do Tibia jogando, com as da loja separadas.", pag_outfits()),
     ("monstros", "Monstros e bosses do Tibia: onde ficam e o que dropam | Jantar Guia",
      "Monstros e bosses do Tibia: onde ficam, level para caçar, o que dropam com a chance de drop e vídeos de cada um.", pag_monstros()),
     ("lootsplit", "Loot Split: dividir o party loot no Tibia | Jantar Guia",
      "Divida o party loot da hunt: cole o texto do Party Hunt Analyser do Tibia e veja quanto cada jogador recebe e quem transfere para quem.", pag_lootsplit()),
-    ("charms", "Charms do Tibia: quais pegar em cada vocação | Jantar Guia",
-     "Lista de todos os charms do Tibia com efeito e custo, como funcionam e quais pegar primeiro em Knight, Paladin, Sorcerer, Druid e Monk.", pag_charms()),
+    ("charms", "Charms do Tibia: major e minor charms por vocação | Jantar Guia",
+     "Todos os major e minor charms do Tibia com efeito e custo, e quais pegar primeiro no Knight, Paladin, Sorcerer, Druid e Monk.", pag_charms()),
     ("calculadora", "Calculadora de level do Tibia: quanto tempo até o próximo level | Jantar Guia",
      "Calcule quanta XP falta e quantas horas de hunt você precisa até o level que quer, seguindo a rota do guia, com stamina, XP Boost e prey.", pag_calculadora()),
 ]
@@ -326,9 +331,9 @@ def montar(pid, titulo, desc, corpo):
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE_URL},
               {"@type": "ListItem", "position": 2, "name": titulo.split(":")[0].split(" |")[0], "item": url}]})
-    if pid == "lootsplit":
+    if pid in ("lootsplit", "imbuements"):
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"},
-              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in LSPLIT["faq"]]}]}
+              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in (LSPLIT if pid == "lootsplit" else IMBU)["faq"]]}]}
     t = sub(r'<script type="application/ld\+json">.*?</script>',
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>', t)
     t = sub(r'<div class="topcupom" id="topcupom"[^>]*>.*?</div>(?=\s*<header)', CUPOM, t)

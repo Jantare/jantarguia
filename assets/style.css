@@ -492,3 +492,6 @@ b.imune,.fraq-el.imune b{color:#d0564c}
 .vocmenu .tab{flex:1 1 96px;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .vocmenu .tab[aria-current]{border-color:var(--gold-2);background:var(--gold-soft)}
 .tabs .tab.srv{position:sticky;left:0;z-index:1;background:var(--panel)}
+.imbu-drop{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.faq-l{display:flex;flex-direction:column;gap:8px}
+h3.name{margin:0}

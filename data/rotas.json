@@ -1138,15 +1138,40 @@
      "treino": "Hora dos tiers: Terra Helmet T3 primeiro. Mantenha {skill} subindo com exercise weapons.",
      "hunts": [
       {
-       "m": "Ancient Lion Knight",
-       "onde": "Lion Sanctum (Bounac)",
+       "onde": "Summer Court (Dream Courts)",
        "lv": "300+",
-       "nota": "Dropa a Lion Axe e o Lion Hammer.",
-       "exp": 8100,
-       "hp": 9100,
-       "img": "img/monstros/ancient-lion-knight.gif",
-       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Ancient%20Lion%20Knight%20hunt%20300",
-       "modo": "solo"
+       "nota": "Arma de gelo. Precisa da The Dream Courts Quest.",
+       "img": "img/monstros/crazed-summer-vanguard.webp",
+       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Summer%20Court%20300%20hunt",
+       "modo": "solo",
+       "xph": 5400000,
+       "profit": 1300000,
+       "fxp": "tp",
+       "mobs": [
+        "Crazed Summer Vanguard",
+        "Crazed Summer Rearguard",
+        "Insane Siren",
+        "Arachnophobica",
+        "Thanatursus"
+       ]
+      },
+      {
+       "onde": "Winter Court (Dream Courts)",
+       "lv": "300+",
+       "nota": "Arma de fogo e proteção de gelo. O maior lucro da faixa. Precisa da The Dream Courts Quest.",
+       "img": "img/monstros/crazed-winter-vanguard.webp",
+       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Winter%20Court%20300%20hunt",
+       "modo": "solo",
+       "xph": 5200000,
+       "profit": 1500000,
+       "fxp": "tp",
+       "mobs": [
+        "Crazed Winter Vanguard",
+        "Crazed Winter Rearguard",
+        "Soul-Broken Harbinger",
+        "Arachnophobica",
+        "Thanatursus"
+       ]
       },
       {
        "m": "Frazzlemaw",
@@ -1161,6 +1186,63 @@
        "profit": 1400000,
        "fxp": "tp",
        "modo": "solo"
+      },
+      {
+       "onde": "Warzone 4 (Gnome Deep Hub)",
+       "lv": "300+",
+       "nota": "Arma de fogo e proteção de terra. Mesmo lucro da Winter Court, com menos XP. Fica nas áreas da Dangerous Depths Quest.",
+       "img": "img/monstros/drillworm.webp",
+       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Warzone%204%20300%20hunt",
+       "modo": "solo",
+       "xph": 4200000,
+       "profit": 1500000,
+       "fxp": "tp",
+       "mobs": [
+        "Chasm Spawn",
+        "Drillworm",
+        "Elder Wyrm"
+       ]
+      },
+      {
+       "m": "Ancient Lion Knight",
+       "onde": "Lion Sanctum (Bounac)",
+       "lv": "300+",
+       "nota": "Dropa a Lion Axe e o Lion Hammer.",
+       "exp": 8100,
+       "hp": 9100,
+       "img": "img/monstros/ancient-lion-knight.gif",
+       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Ancient%20Lion%20Knight%20hunt%20300",
+       "modo": "solo"
+      },
+      {
+       "onde": "Iksupan Occupied Sanctuary",
+       "lv": "350+",
+       "nota": "A maior XP do Knight nessa faixa. Arma de energia. Precisa da Adventures of Galthen Quest.",
+       "img": "img/monstros/mitmah-seer.webp",
+       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Iksupan%20Occupied%20Sanctuary%20350%20hunt",
+       "modo": "solo",
+       "xph": 5500000,
+       "profit": 800000,
+       "fxp": "tp",
+       "mobs": [
+        "Mitmah Seer",
+        "Mitmah Scout",
+        "Iks Yapunac"
+       ]
+      },
+      {
+       "m": "White Weretiger",
+       "onde": "Oskayaat (Marapur)",
+       "lv": "350+",
+       "nota": "Arma de terra ou fogo. Lucro bom.",
+       "exp": 5200,
+       "hp": 6100,
+       "img": "img/monstros/white-weretiger.webp",
+       "yt": "https://www.youtube.com/results?search_query=tibia%20knight%20Oskayaat%20Weretigers%20350%20hunt",
+       "modo": "solo",
+       "xph": 4500000,
+       "profit": 1200000,
+       "fxp": "tp"
       },
       {
        "m": "Hellflayer",

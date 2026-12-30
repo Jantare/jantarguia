@@ -12,6 +12,6 @@
   ["Como fazer a transferência de gold no Tibia?", "Deposite o gold no banco e fale com qualquer NPC de banco: diga hi, depois o comando transfer, o valor e o nome do jogador (por exemplo: transfer 400000 to Nome). Confirme com yes."],
   ["E se alguém pagou a entrada do boss ou um item da hunt?", "Coloque o valor em Gasto extra na linha desse jogador. O site desconta esse gasto antes de dividir, e quem pagou recebe de volta na divisão."],
   ["Como tirar um jogador da divisão?", "Marque a caixa Fora na linha dele. O lucro é dividido só entre quem ficou, e o que ele tiver de balance entra na conta de quem transfere."],
-  ["O Loot Split funciona no HeroOT e em outros servidores?", "Sim. Funciona em qualquer servidor que tenha o Party Hunt Analyser do client do Tibia, como o HeroOT. Se o texto copiado vier diferente, mande para o Jantar que o site é ajustado."]
+  ["O Loot Split funciona em outros servidores?", "Sim. Funciona em qualquer servidor que tenha o Party Hunt Analyser do client do Tibia. Se o texto copiado vier diferente, mande para o Jantar que o site é ajustado."]
  ]
 }

@@ -248,7 +248,7 @@
           ${e.objetivo ? `<p class="step-obj">${pickW(e.objetivo)}</p>` : ""}
           ${setBar(items, idx, voc.id)}
           <div class="step-grid">
-            <div class="sbox"><span class="how-t">Onde caçar</span>${e.hunts.length ? e.hunts.map(huntRow).join("") : `<p class="muted">Use o Hunt Finder para ver as hunts desta faixa.</p>`}${e.hunts.some(h => h.xph) ? `<p class="hunt-src">XP e profit por hora do Tibia oficial (TibiaPal), XP base sem bônus. No HeroOT os números mudam com as rates do servidor: use para comparar uma hunt com a outra.</p>` : ""}</div>
+            <div class="sbox"><span class="how-t">Onde caçar</span>${e.hunts.length ? e.hunts.map(huntRow).join("") : `<p class="muted">Use o Hunt Finder para ver as hunts desta faixa.</p>`}${e.hunts.some(h => h.xph) ? `<p class="hunt-src">XP e profit por hora do Tibia oficial (TibiaPal), XP base sem bônus. Use para comparar uma hunt com a outra.</p>` : ""}</div>
             <div class="sbox"><span class="how-t">O que comprar ou trocar${its.length ? ` (${its.length})` : ""}</span>${its.length ? its.map(itemRow).join("") : `<p class="muted">Nada novo: mantenha o equipamento da faixa anterior e junte gold.</p>`}</div>
           </div>
           <div class="step-grid">
@@ -273,14 +273,14 @@
     const all = Object.entries(BASE.monstros).sort((a, b) => parseInt(a[1].lvl) - parseInt(b[1].lvl));
     const ms = all.filter(([, m]) => st.monF === "todos" || (st.monF === "boss" ? m.boss : !m.boss));
     const nb = all.filter(([, m]) => m.boss).length;
-    return `<div class="page-h"><h1>Monstros</h1>
+    return `<div class="page-h"><h1>Monstros e bosses do Tibia</h1>
       <p class="intro">Todos os monstros e bosses do guia, do mais fácil ao mais difícil. Busque pelo nome, pelo lugar ou pelo item que você quer.</p></div>
       ${serverBanner()}
       <div class="look-bar">
         <div class="chips">${[["todos", `Todos (${all.length})`], ["monstros", `Monstros (${all.length - nb})`], ["boss", `Bosses (${nb})`]].map(([k, l]) => `<button class="chip" type="button" data-monf="${k}" aria-pressed="${st.monF === k}">${l}</button>`).join("")}</div>
         <label class="field look-search" for="monq">Buscar <input id="monq" type="search" placeholder="ex: Dragon, Zao, Soulbiter" value="${esc(st.monQ)}" autocomplete="off"></label>
       </div>
-      <p class="intro mon-empty" hidden>Nada encontrado com essa busca.</p>
+      <p class="intro mon-empty" hidden></p>
       <div class="grid mon-grid">${ms.map(([n, m]) => `<article class="card" data-s="${esc([n, m.loc, ...m.items].join(" ").toLowerCase())}">
         <div class="head">${slot(m.img, true, n)}<div class="head-txt">
           <span class="name">${esc(n)}</span>
@@ -386,7 +386,7 @@
     const q = st.monQ.trim().toLowerCase();
     let n = 0;
     document.querySelectorAll(".mon-grid > .card").forEach(c => { const ok = !q || c.dataset.s.includes(q); c.hidden = !ok; if (ok) n++; });
-    const e = $(".mon-empty"); if (e) e.hidden = n > 0;
+    const e = $(".mon-empty"); if (e) { e.hidden = n > 0; e.textContent = n ? "" : "Nada encontrado com essa busca."; }
   }
 
   function mountTier(nome) {
@@ -412,8 +412,8 @@
         <div class="chips">${cats.map(c => `<button class="chip" type="button" data-lcat="${esc(c)}" aria-pressed="${st.lookCat === c}">${esc(labels[c] || c)} (${count(c)})</button>`).join("")}</div>
         <label class="field look-search" for="lookq">Buscar <input id="lookq" type="search" placeholder="${isM ? "ex: Draptor" : "ex: Norseman"}" value="${esc(st.lookQ)}"></label>
       </div>
-      <div class="look-hero">${isM ? `<span><b>Joga no HeroOT?</b> Cada montaria dá um bônus permanente pelo tier, e todos se somam. Filtre pelo tier:</span>
-        <div class="chips"><button class="chip" type="button" data-ltier="" aria-pressed="${!st.lookTier}">Todos os tiers</button>${tiers.map(([t, n]) => `<button class="chip" type="button" data-ltier="${t}" aria-pressed="${st.lookTier === t}">Tier ${t} (${n})</button>`).join("")}</div>` : `<span><b>Joga no HeroOT?</b> Cada 10 outfits completos, com os dois addons, aumentam seu dano, XP e skills. Comece pelos de quest.</span>`}<a href="heroot/">Ver os bônus do HeroOT →</a></div>
+      ${!Object.keys(SERVERS).length ? "" : `<div class="look-hero">${isM ? `<span><b>Joga no HeroOT?</b> Cada montaria dá um bônus permanente pelo tier, e todos se somam. Filtre pelo tier:</span>
+        <div class="chips"><button class="chip" type="button" data-ltier="" aria-pressed="${!st.lookTier}">Todos os tiers</button>${tiers.map(([t, n]) => `<button class="chip" type="button" data-ltier="${t}" aria-pressed="${st.lookTier === t}">Tier ${t} (${n})</button>`).join("")}</div>` : `<span><b>Joga no HeroOT?</b> Cada 10 outfits completos, com os dois addons, aumentam seu dano, XP e skills. Comece pelos de quest.</span>`}<a href="heroot/">Ver os bônus do HeroOT →</a></div>`}
       ${items.length ? `<div class="grid look-grid">${items.map(x => `<article class="card look">
         <div class="head"><span class="slot big look-slot">${img(x.img, "", x.nome)}</span><div class="head-txt">
           <span class="meta">${esc(isM ? x.cat : (x.grupo === "Loja" ? "Loja" : "Outfit " + x.grupo.toLowerCase()))}${!isM && x.premium ? " · Premium" : ""}</span>
@@ -506,7 +506,7 @@
         <div class="stats">${stats}</div>
       </section>
       ${promoBox(true)}
-      <section class="home-block">
+      ${!srvCards ? "" : `<section class="home-block">
         <h2 class="block-h">Por onde começar</h2>
         <div class="paths">
           <button class="path" type="button" data-go-base>
@@ -517,7 +517,7 @@
           </button>
           ${srvCards}
         </div>
-      </section>
+      </section>`}
       <section class="home-block" id="vocacoes">
         <h2 class="block-h">Escolha sua vocação</h2>
         <div class="vocs">${BASE.vocacoes.map(v => {
@@ -750,7 +750,7 @@ Exemplo Druid
       <p class="intro">Coloque seu level e o level que você quer. A calculadora soma a XP que falta e mostra quantas horas de hunt isso dá, usando o XP por hora das hunts do guia.</p></div>
       <div class="sbox calc-box">
         <div class="calc-grid">
-          <label><span class="how-t">Servidor</span><select data-calc="srv">${opt("", "Tibia (base)", !c.srv)}${Object.values(SERVERS).map(x => opt(x.id, x.nome, x.id === c.srv)).join("")}</select></label>
+          ${!Object.keys(SERVERS).length ? "" : `<label><span class="how-t">Servidor</span><select data-calc="srv">${opt("", "Tibia (base)", !c.srv)}${Object.values(SERVERS).map(x => opt(x.id, x.nome, x.id === c.srv)).join("")}</select></label>`}
           <label><span class="how-t">Vocação</span><select data-calc="voc">${BASE.vocacoes.map(v => opt(v.id, v.nome, v.id === c.voc)).join("")}</select></label>
           <label><span class="how-t">Level atual</span><input type="number" min="8" max="3000" inputmode="numeric" data-calc="de" value="${c.de}"></label>
           <label><span class="how-t">Level desejado</span><input type="number" min="9" max="3000" inputmode="numeric" data-calc="ate" value="${c.ate}"></label>
@@ -772,7 +772,7 @@ Exemplo Druid
           ${calcStages(c) ? "" : `<label><span class="how-t">Rate do servidor (x)</span><input type="number" min="0.1" step="0.1" inputmode="decimal" data-calc="rate" value="${c.rate}"></label>`}
           <label><span class="how-t">Horas de hunt por dia</span><input type="number" min="0.5" step="0.5" inputmode="decimal" data-calc="horas" value="${c.horas}"></label>
         </div>
-        <p class="muted">${calcStages(c) ? `A rate de XP é preenchida sozinha com os <a href="${esc(SERVERS[c.srv].xp_estagios_fonte || SERVERS[c.srv].site)}" target="_blank" rel="noopener">estágios de XP do ${esc(SERVERS[c.srv].nome)}</a>: muda conforme o level sobe. O XP por hora das hunts é o do Tibia oficial, multiplicado pela rate.` : "O XP por hora das hunts é do Tibia oficial, sem bônus. Em servidor com rate, coloque a rate de XP do seu level, ou escolha o servidor acima se ele estiver na lista."}</p>
+        <p class="muted">${calcStages(c) ? `A rate de XP é preenchida sozinha com os <a href="${esc(SERVERS[c.srv].xp_estagios_fonte || SERVERS[c.srv].site)}" target="_blank" rel="noopener">estágios de XP do ${esc(SERVERS[c.srv].nome)}</a>: muda conforme o level sobe. O XP por hora das hunts é o do Tibia oficial, multiplicado pela rate.` : "O XP por hora das hunts é do Tibia oficial, sem bônus. Em servidor com rate, coloque a rate de XP do seu level."}</p>
       </div>
       <div id="calc-res"></div>`;
   }
@@ -858,7 +858,7 @@ Exemplo Druid
     }
   }
 
-  const DEFAULT_DESC = "Guia de Tibia por vocação e level: qual equipamento usar, qual monstro dropa, chance de drop e NPC que vende. Com seções para servidores como o HeroOT.";
+  const DEFAULT_DESC = "Guia de Tibia por vocação e level: qual equipamento usar, qual monstro dropa, chance de drop e NPC que vende.";
   const PAGE_META = {
     inicio: ["Jantar Guia: rota de Tibia do level 8 ao 1000, hunts e drops", DEFAULT_DESC],
     quests: ["Quests do Tibia por level: acessos, bosses e itens | Jantar Guia", "As quests do Tibia que mais valem a pena em cada faixa de level: acessos, descontos, bosses, itens, outfits e montarias."],
@@ -902,7 +902,7 @@ Exemplo Druid
     const tb = $("#topcupom");
     if (tb && SITE.codigo_streamer) { tb.hidden = false; tb.innerHTML = `<div class="wrap"><span>Crie sua conta no <b>${esc(SITE.servidor_parceiro)}</b> pelo link do ${esc(SITE.criador)} e, ao comprar cash, use o cupom <button class="tb-code" type="button" data-copy="${esc(SITE.codigo_streamer)}">${esc(SITE.codigo_streamer)}</button>${SITE.bonus_cupom ? ` para ganhar <b>${esc(SITE.bonus_cupom)}</b>` : ""}</span>${SITE.link_cadastro ? `<a href="${esc(SITE.link_cadastro)}" target="_blank" rel="sponsored noopener">Criar conta →</a>` : ""}</div>`; }
     $("#foot").innerHTML = `<span>${parts.join(" · ")}</span>
-      <span>Dados de drop, XP e NPC: ${esc(BASE.fonte)}. Servidores podem mudar drops; o que foi conferido em cada servidor aparece marcado. Atualizado em ${esc(BASE.atualizado.split("-").reverse().join("/"))}.</span>
+      <span>Dados de drop, XP e NPC: ${esc(BASE.fonte)}. Atualizado em ${esc(BASE.atualizado.split("-").reverse().join("/"))}.</span>
       <span>Tibia é marca da CipSoft GmbH. Este é um site de fã, sem ligação com a CipSoft.</span>`;
   }
 
@@ -1012,6 +1012,7 @@ Exemplo Druid
     }
     $("#criador").textContent = SITE.criador;
     $("#srv").innerHTML = `<option value="">Tibia (base)</option>` + Object.values(SERVERS).map(s => `<option value="${esc(s.id)}">${esc(s.nome)}</option>`).join("");
+    $("#srv").closest(".field").hidden = !Object.keys(SERVERS).length;
     const savedSrv = store.get("srv"); if (savedSrv && SERVERS[savedSrv]) { st.srv = savedSrv; $("#srv").value = savedSrv; }
     const lv = parseInt(store.get("lvl")); if (lv > 0) { st.level = lv; $("#mylvl").value = lv; }
     $("#srv").addEventListener("change", e => {

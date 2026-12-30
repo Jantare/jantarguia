@@ -204,7 +204,7 @@ def pag_calculadora():
             "<p>Calcule quanta XP falta do seu level até o level que você quer e quantas horas de hunt isso dá. "
             "A calculadora segue a rota do guia: em cada faixa usa a hunt com mais XP por hora para a sua vocação. "
             "Também dá para escolher uma hunt só ou digitar o seu XP por hora.</p>"
-            "<p>Considera stamina verde, XP Boost da loja, prey de XP e a rate do servidor, como no HeroOT.</p>")
+            "<p>Considera stamina verde, XP Boost da loja, prey de XP e a rate do servidor.</p>")
 
 
 LSPLIT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "lootsplit.json"), encoding="utf-8"))
@@ -247,7 +247,7 @@ def pag_inicio():
                  + [link(s["id"], s["nome"]) for s in SERVERS]))
 
 
-DESC_HOME = "Guia de Tibia por vocação e level: qual equipamento usar, qual monstro dropa, chance de drop e NPC que vende. Com seções para servidores como o HeroOT."
+DESC_HOME = "Guia de Tibia por vocação e level: qual equipamento usar, qual monstro dropa, chance de drop e NPC que vende."
 PAGS = [("", "Jantar Guia: rota de Tibia do level 8 ao 1000, hunts e drops", DESC_HOME, pag_inicio())]
 for v in VOCS:
     n, m = v["nome"], faixa_max(v["id"])
@@ -343,6 +343,21 @@ def montar(pid, titulo, desc, corpo):
 
 for pid, titulo, desc, corpo in PAGS:
     save(f"{pid}/index.html" if pid else "index.html", montar(pid, titulo, desc, corpo))
+
+# Endereços de servidores desligados: quem tiver o link antigo vai para o início.
+for _s in ("heroot",):
+    if _s not in SITE["servidores"]:
+        save(f"{_s}/index.html", f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jantar Guia</title>
+<meta http-equiv="refresh" content="0; url=/">
+<link rel="canonical" href="{SITE_URL}">
+</head>
+<body><p><a href="/">Ir para o Jantar Guia</a></p></body>
+</html>
+''')
 
 save("404.html", """<!doctype html>
 <html lang="pt-BR">

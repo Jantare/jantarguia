@@ -2,12 +2,10 @@
  "nome": "Jantar Guia",
  "criador": "Jantar",
  "canal": "",
- "codigo_streamer": "JANTAR10",
- "servidores": [
-  "heroot"
- ],
- "link_cadastro": "https://hero-ot.com/r/JANTAR10",
- "servidor_parceiro": "HeroOT",
- "bonus_cupom": "10% de bônus em cash",
- "discord_parceiro": "https://discord.gg/heroot"
+ "codigo_streamer": "",
+ "servidores": [],
+ "link_cadastro": "",
+ "servidor_parceiro": "",
+ "bonus_cupom": "",
+ "discord_parceiro": ""
 }

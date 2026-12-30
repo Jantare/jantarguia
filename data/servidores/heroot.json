@@ -7,7 +7,7 @@
  "sistemas": [
   {
    "nome": "Boss Manager",
-   "texto": "Repete bosses de alavanca que você já matou, sem andar até a sala. São 61 bosses, como King Zelos, Magma Bubble e Ratmiral. Abra em zona de proteção, escolha o boss e a PT tem 20 segundos para aceitar. Todos precisam ter o boss liberado, o level mínimo e estar sem cooldown. Também dá para abrir uma sala de espera e montar PT.",
+   "texto": "Repete bosses de alavanca que você já matou, sem andar até a sala. São 61 bosses, como King Zelos, Magma Bubble e Ratmiral. Abra de qualquer lugar, fora de batalha, escolha o boss e a PT tem 20 segundos para aceitar. Todos precisam ter o boss liberado, o level mínimo e estar sem cooldown. Também dá para abrir uma sala de espera e montar PT.",
    "link": "https://hero-ot.com/wiki/boss-manager"
   },
   {
@@ -17,7 +17,7 @@
   },
   {
    "nome": "Hero Tools (RTC)",
-   "texto": "Ferramenta do próprio client que usa poção, cura, magias e runas sozinha. Configura vida e mana em porcentagem, lança a magia assim que o cooldown acaba, usa runa só com um mínimo de monstros na área e treina magic level gastando mana. O Remote Training também conjura runas e munição."
+   "texto": "Ferramenta do próprio client que usa poção, cura, magias e runas sozinha. Configura vida e mana em porcentagem, lança a magia assim que o cooldown acaba, usa runa só com um mínimo de monstros na área e treina magic level gastando mana. O botão \"Adjust to my vocation\" monta a configuração da sua vocação (solo, party ou boss) e dá para importar a de outros jogadores. O Remote Training também conjura runas e munição."
   },
   {
    "nome": "Treino Remoto",
@@ -51,7 +51,7 @@
   },
   {
    "nome": "Party Finder",
-   "texto": "Anuncie sua hunt ou ache um grupo sem gritar no chat. Filtra por vocação, level e objetivo (EXP, Bestiary, Boss, Quest ou Task) e mostra o quanto o grupo combina com você. Fica no Hub de Features, no card Partys. A party fecha em 5 jogadores.",
+   "texto": "Anuncie sua hunt ou ache um grupo sem gritar no chat. Filtra por vocação, level e objetivo (EXP, Bestiary, Boss, Quest, Task ou Road to Hero) e mostra o quanto o grupo combina com você. Fica no Hub de Features, no card Partys. A party fecha em 5 jogadores.",
    "link": "https://hero-ot.com/wiki/party-finder"
   },
   {
@@ -273,17 +273,22 @@
  ],
  "extras": [
   {
+   "nome": "Evento de Natal (até 03/01)",
+   "texto": "O Espírito Natalino, ao norte do templo de Thais, é atacado todo dia às 15:00 e às 21:00. Quem bate no Grynch ganha 5 festive tokens, e qualquer monstro pode dropar um. Troque com o Papai Noel. O evento acaba em 03/01 às 23:59.",
+   "link": "https://hero-ot.com/changelog/2026-12-24"
+  },
+  {
    "nome": "PVP e skulls",
    "texto": "A partir do level 150 você pode atacar e ser atacado. Red skull com 3 mortes injustificadas no dia, 5 na semana ou 10 no mês. Depois de atacar alguém, são 60 segundos sem entrar em zona de proteção. Matar jogador não dá XP.",
    "link": "https://hero-ot.com/wiki/informacoes-do-servidor"
   },
   {
    "nome": "Stamina",
-   "texto": "Regenera em zona de proteção: 1 minuto a cada 5 minutos offline na verde e a cada 1 minuto na laranja. Tem trainer de stamina: depois de 5 minutos parado lá, ganha 1 minuto por minuto."
+   "texto": "O bônus de 50% vale de 42:00 até 39:00 e a penalidade começa abaixo de 14:00. Os monstros dão loot até 08:00. Offline, recupera 1 minuto a cada 3 na laranja e a cada 6 na verde. Tem trainer de stamina: depois de 5 minutos parado lá, ganha 1 minuto por minuto."
   },
   {
    "nome": "Casas",
-   "texto": "Level 100 para comprar, até 3 casas por jogador, em leilão pela Cyclopedia. 1.000 gp por SQM, aluguel mensal pelo banco. Quem fica 30 dias sem entrar perde a casa."
+   "texto": "Level 100 para comprar, até 3 casas por jogador, em leilão pela Cyclopedia, que termina em 3 dias. 1.000 gp por SQM, aluguel mensal pelo banco: sem saldo, você recebe avisos e pode perder a casa. Quem fica 30 dias sem entrar perde a casa."
   },
   {
    "nome": "Tasks",
@@ -303,6 +308,39 @@
  ],
  "regras_fonte": "https://hero-ot.com/regras",
  "novidades": [
+  {
+   "data": "29/12/2026",
+   "titulo": "Hero Tools novo, quests e casas",
+   "link": "https://hero-ot.com/changelog/2026-12-29",
+   "itens": [
+    "Hero Tools com três abas (Healing, Attack e Support) e configuração pronta por vocação.",
+    "Iksupan ganhou a hunt dos Mitmahs, com 101 respawns.",
+    "As catacumbas das sphinxes, em Issavi, não pedem mais acesso.",
+    "Casas: o leilão termina em 3 dias, e o aluguel passa a sair do banco."
+   ]
+  },
+  {
+   "data": "26/12/2026",
+   "titulo": "Road to Hero",
+   "link": "https://hero-ot.com/changelog/2026-12-26",
+   "itens": [
+    "Quadro com 120 alvos que pagam XP, gold e itens, do level 8 ao 700.",
+    "Boss Manager: a party entra na luta de qualquer lugar, fora de batalha.",
+    "A sala de recompensas da The Inquisition agora exige level 100.",
+    "Skill Boost Scroll: skill e magic level 2x mais rápido por 4 horas."
+   ]
+  },
+  {
+   "data": "22/12/2026",
+   "titulo": "Mapa 15.30, hunts e quests novas",
+   "link": "https://hero-ot.com/changelog/2026-12-22",
+   "itens": [
+    "Cidades novas: Targuna e Salgadora.",
+    "Hunts novas no Castle, em Thalassara, no Asura Sanctuary, em Issavi e em Port Hope.",
+    "Quests novas: The Order of the Stag, The Isle of Evil, Shadows of Yalahar e A Piece of Cake.",
+    "PVP: o dano entre jogadores caiu de 2,1x para 1,5x."
+   ]
+  },
   {
    "data": "23/12/2026",
    "titulo": "Wiki: Dungeons, Party Finder e Buffs & Stats",
@@ -377,6 +415,11 @@
    "nome": "Online Points",
    "texto": "1 ponto por hora online, ou 2 com VIP. Parado por 15 minutos, o contador pausa. Troque por poção, runa, Wealth Duplex (100), Stamina Extension (100) e Boosted Exercise Box (250).",
    "link": "https://hero-ot.com/wiki/online-points"
+  },
+  {
+   "nome": "Road to Hero",
+   "texto": "Quadro com 120 alvos em sequência, dos rats do level 8 aos demons do level 700. Cada alvo paga XP, gold no banco e um item, e dá para resgatar de qualquer lugar. A cada 3 alvos abre um baú, e no fim de cada um dos 5 níveis vem 1 equipamento e um sorteio. Só conta morte se você tiver o level do cartaz. Em party com shared, conta para todos a até 30 sqm.",
+   "link": "https://hero-ot.com/wiki/road-to-hero"
   },
   {
    "nome": "Battle Pass",
@@ -669,6 +712,10 @@
      "calculadora/"
     ]
    ]
+  },
+  {
+   "nome": "Ganhe seguindo o Road to Hero",
+   "texto": "Comece no level 8: cada alvo do quadro paga XP, gold e um item, e o botão Take me there guia você até a hunt."
   },
   {
    "nome": "Outfit dá poder",
